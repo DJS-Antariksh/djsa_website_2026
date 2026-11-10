@@ -9,11 +9,8 @@ import {
   ChevronRight,
   Ellipsis,
   Heart,
-  House,
   MessageCircle,
-  Search,
   Send,
-  SquarePlus,
 } from "lucide-react"
 import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL, instagramPosts } from "@/data/site-data"
 
@@ -26,8 +23,8 @@ const TRANSITION =
   "transition-[transform,opacity,filter] duration-[700ms] ease-[cubic-bezier(.65,.05,.25,1)] motion-reduce:transition-none"
 
 // Post width: big enough that only one post and its neighbours are on screen, and
-// capped by screen height so the whole post (header to bottom nav) fits in one view.
-// 260px leaves room for the post header, footer and a little breathing space.
+// capped by screen height so the whole post (header to caption) fits in one view.
+// 260px leaves room for the post header, action row, caption and some breathing space.
 const POST_WIDTH = "min(78vw, 360px, calc((100svh - 260px) * 0.8))"
 
 // Depth, matching the About carousel: side posts sit further back, turn towards the
@@ -303,19 +300,10 @@ export default function Instagram() {
             </div>
 
             {/* Caption */}
-            <p className="line-clamp-2 min-h-[50px] px-3 pt-2.5 text-[13px] leading-5">
+            <p className="line-clamp-2 min-h-[62px] px-3 pt-2.5 pb-3 text-[13px] leading-5">
               <span className="font-semibold">{INSTAGRAM_HANDLE}</span>{" "}
               <span className="text-white/85">{active.caption}</span>
             </p>
-
-            {/* Bottom navigation */}
-            <div aria-hidden className="mt-3 flex items-center justify-around border-t border-white/10 py-2.5">
-              <House {...iconProps} />
-              <Search {...iconProps} />
-              <SquarePlus {...iconProps} />
-              <Heart {...iconProps} />
-              <Avatar size={24} />
-            </div>
           </div>
         </div>
 
