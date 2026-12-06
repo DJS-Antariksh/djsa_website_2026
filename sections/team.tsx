@@ -13,9 +13,9 @@ export default function Team() {
   const sectionRef = useRef<HTMLElement>(null)
   const titleRef = useRef<HTMLDivElement>(null)
   const cardsRef = useRef<HTMLDivElement>(null)
-  const [activeYear, setActiveYear] = useState("2025-2026")
+  const [activeYear, setActiveYear] = useState("2026-2027")
 
-  const years = ["2020-2021", "2021-2022", "2022-2023", "2023-2024", "2024-2025", "2025-2026"]
+  const years = ["2020-2021", "2021-2022", "2022-2023", "2023-2024", "2024-2025", "2025-2026", "2026-2027"]
   const currentTeam = teamDataByYear[activeYear] || []
 
   const captain = currentTeam.filter((m) => m.level === "captain")

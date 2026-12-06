@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import DepthCarousel from "./DepthCarousel";
+import DepthCarousel from "@/components/DepthCarousel";
 
 // New team photo first, followed by the earlier photos
 const MISSION_IMAGES = [
@@ -17,7 +17,7 @@ const MISSION_IMAGES = [
 export default function MissionVisionSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-120px" });
-  const isCarouselVisible = useInView(ref);
+  const isCarouselVisible = useInView(ref, { amount: 0.3 });
 
   return (
     <section
@@ -65,26 +65,25 @@ export default function MissionVisionSection() {
             transition={{ duration: 6, repeat: Infinity }}
           />
 
-          <div className="relative z-10 w-full h-[320px] sm:h-[350px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto">
+          <div className="relative z-10 w-full h-[320px] sm:h-[350px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[calc(100%+6rem)] xl:w-[calc(100%+8rem)]">
             <DepthCarousel
               items={MISSION_IMAGES}
               cardWidth={540}
               cardHeight={394}
               radius={15}
-              depth={160}
-              spread={60}
-              tilt={12}
-              tiltDirection="right"
+              depth={170}
+              spread={90}
+              tilt={20}
+              tiltDirection="left"
               perspective={1400}
-              visibleCards={1}
-              falloff={0.2}
-              blur={0}
+              visibleCards={4}
+              falloff={0.25}
+              blur={5}
               autoplay={isCarouselVisible}
               autoplayDelay={3000}
               loop
               showControls
-              duration={1200}
-              showIndicators
+              showIndicators={false}
             />
           </div>
         </motion.div>

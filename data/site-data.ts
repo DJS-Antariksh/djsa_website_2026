@@ -198,6 +198,19 @@ export const droneData: DroneIteration[] = [
 
 // Team Data
 export const teamDataByYear: Record<string, TeamMember[]> = {
+  "2026-2027": [
+    { id: "vidit", name: "Vidit Thakkar", role: "Captain", level: "captain", image: "/images_of_team_members/2026-2027/Vidit_Thakkar.webp", linkedin: "https://www.linkedin.com/in/vidit-thakkar-a929ba310/" },
+    { id: "varun", name: "Varun Danturi", role: "Vice Captain", level: "lead", image: "/images_of_team_members/2026-2027/Varun_Danturi.webp", linkedin: "https://www.linkedin.com/in/var-d007/" },
+    { id: "milee", name: "Milee Dugar", role: "Team Manager", level: "lead", image: "/images_of_team_members/2026-2027/Milee_Dugar.webp", linkedin: "https://www.linkedin.com/in/milee-dugar-b55149314/" },
+    { id: "romir", name: "Romir Naik", role: "Vice Captain", level: "lead", image: "/images_of_team_members/2026-2027/Romir_Naik.webp", linkedin: "" },
+    { id: "vihaan", name: "Vihaan Raut", role: "Electronics Head", level: "department", image: "/images_of_team_members/2026-2027/Vihaan_Raut.webp", linkedin: "https://www.linkedin.com/in/vihaan-raut/" },
+    { id: "kuvam", name: "Kuvam Moitra", role: "Mechanical Head", level: "department", image: "/images_of_team_members/2026-2027/Kuvam_Moitra.webp", linkedin: "https://www.linkedin.com/in/kuvam-moitra-ab2495247/" },
+    { id: "nihaal", name: "Nihaal Bhanushali", role: "Coding Head", level: "department", image: "/images_of_team_members/2026-2027/Nihaal_Bhanushali.webp", linkedin: "https://www.linkedin.com/in/nihaal-bhanushali-a1a22832b/" },
+    { id: "manav", name: "Manav Gandhi", role: "Science Head", level: "department", image: "/images_of_team_members/2026-2027/Manav_Gandhi.webp", linkedin: "https://www.linkedin.com/in/manav-gandhi-b2b439318/" },
+    { id: "riddhi", name: "Riddhi Jain", role: "Marketing & Management Head", level: "department", image: "/images_of_team_members/2026-2027/Riddhi_Jain.webp", linkedin: "https://www.linkedin.com/in/riddhi-jain-bb3838246/" },
+    { id: "tushar", name: "Tushar Hodage", role: "Integrations Head", level: "department", image: "/images_of_team_members/2026-2027/Tushar_Hodage.webp", linkedin: "https://www.linkedin.com/in/tushar-hodage-5ba93b30a/" },
+    { id: "amogh", name: "Amogh Chakravarthi", role: "Integrations Head", level: "department", image: "/images_of_team_members/2026-2027/Amogh_Chakravarthi.webp", linkedin: "https://www.linkedin.com/in/amogh-chakravarthi-616a2637a/" },
+  ],
   "2025-2026": [
     { id: "kashyap", name: "Kashyap Dattani", role: "Captain", level: "captain", image: "/images_of_team_members/2025-2026/Kashyap_Dattani.webp", linkedin: "https://www.linkedin.com/in/kashyap-dattani-a75b7b288/" },
     { id: "meet", name: "Meet Shah", role: "Vice Captain", level: "lead", image: "/images_of_team_members/2025-2026/Meet_Shah.webp", linkedin: "https://www.linkedin.com/in/meet-shah-70522a2b5/" },
@@ -568,25 +581,43 @@ export const departmentData = [
 
 // Videos Data
 export const videosData = [
-{
-  id: "2024",
-  title: "DJS Antariksh 2024",
-  url: "https://www.youtube.com/embed/-kD3rZAMYdg",
-  year: "2024",
-},
-{
-  id: "2025",
-  title: "DJS Antariksh 2025",
-  url: "https://www.youtube.com/embed/3iWMzUXBsAk",
-  year: "2025",
-},
-{
-  id: "2026",
-  title: "DJS Antariksh 2026",
-  url: "https://www.youtube.com/embed/OEYZWgZUsKU",
-  year: "2026",
-},
-]
+  {
+    id: "irc-2027",
+    title: "DJS Antariksh 2027",
+    url: "https://www.youtube.com/embed/wD1_ds4zXk8",
+    year: "2027",
+  },
+  {
+    id: "erc-2026",
+    title: "DJS Antariksh 2026",
+    url: "https://www.youtube.com/embed/x4igTvvHhuU",
+    year: "2026",
+  },
+  {
+    id: "irc-2026",
+    title: "DJS Antariksh 2026",
+    url: "https://www.youtube.com/embed/OEYZWgZUsKU",
+    year: "2026",
+  },
+  {
+    id: "erc-2025",
+    title: "DJS Antariksh 2025",
+    url: "https://www.youtube.com/embed/3iWMzUXBsAk",
+    year: "2025",
+  },
+  {
+    id: "irc-2025",
+    title: "DJS Antariksh 2025",
+    url: "https://www.youtube.com/embed/HHPISYQ5EmY",
+    year: "2025",
+  },
+  {
+    id: "irc-2024",
+    title: "DJS Antariksh 2024",
+    url: "https://www.youtube.com/embed/-kD3rZAMYdg",
+    year: "2024",
+  },
+];
 
 // Instagram Posts
 // Temporary placeholders from the About section. Field names match a Behold.so

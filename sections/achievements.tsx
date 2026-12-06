@@ -20,16 +20,24 @@ type SlideItem = VideoSlide | Achievement
 const isVideoSlide = (item: SlideItem): item is VideoSlide =>
   "type" in item && item.type === "video"
 
-// Video stays the first slide
+// Featured videos lead the carousel
+const leadVideoSlide: VideoSlide = {
+  id: "video-card-1",
+  type: "video",
+  title: "Best Science Exploration Sub-Task Award",
+  caption: "Our achievements in ERC 2026!",
+  videoId: "vhk0XN6e6-E",
+}
+
 const videoSlide: VideoSlide = {
-  id: "video-card",
+  id: "video-card-2",
   type: "video",
   title: "Watch Our Journey",
   caption: "Our achievements in ERC remote!",
   videoId: "AJn-8r4oSOY",
 }
 
-const slides: SlideItem[] = [videoSlide, ...achievementsData]
+const slides: SlideItem[] = [leadVideoSlide, videoSlide, ...achievementsData]
 const slideCount = slides.length
 
 // Last slide cloned at the front, first two at the end, so the loop always moves forward

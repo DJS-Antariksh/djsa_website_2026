@@ -582,7 +582,10 @@ export default function Videos() {
                   const position = getRelativePosition(index)
                   const distance = Math.abs(position)
                   const isActive = position === 0
-                  const isVisible = distance <= 2
+                  // Only the three cards at the front of the ring are shown.
+                  // The remaining card stays mounted (to keep its playback
+                  // session) but is parked out of sight behind the active card.
+                  const isVisible = distance <= 1
 
                   const videoId = video.url
                     .split("/embed/")[1]
@@ -591,19 +594,17 @@ export default function Videos() {
                   const memory = videoMemory.current[video.id]
                   const hasStarted = startedVideos[video.id] ?? false
 
-                  const scale =
-                    distance === 0
+                  const scale = isVisible
+                    ? distance === 0
                       ? 1
-                      : distance === 1
-                        ? 0.80
-                        : 0.62
+                      : 0.8
+                    : 0.55
 
-                  const opacity =
-                    distance === 0
+                  const opacity = isVisible
+                    ? distance === 0
                       ? 1
-                      : distance === 1
-                        ? 0.85
-                        : 0.45
+                      : 0.85
+                    : 0
 
                   const playerUrl = new URL(video.url)
 
@@ -621,19 +622,20 @@ export default function Videos() {
                     <div
                       key={video.id}
                       className="absolute left-1/2 top-1/2 w-[min(64vw,620px)]"
+                      inert={!isVisible}
                       style={{
                         transform: "translate(-50%, -50%)",
-                        zIndex: 20 - distance,
+                        zIndex: isVisible ? 20 - distance : 10,
                         pointerEvents: isVisible ? "auto" : "none",
                       }}
                     >
                       <motion.article
                         initial={false}
                         animate={{
-                          x: `${position * 62}%`,
+                          x: isVisible ? `${position * 62}%` : "0%",
                           scale,
-                          rotateY: position * -8,
-                          opacity: isVisible ? opacity : 0,
+                          rotateY: isVisible ? position * -8 : 0,
+                          opacity,
                           y: distance === 0 ? 0 : 15,
                         }}
                         transition={{
