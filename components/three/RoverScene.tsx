@@ -1,35 +1,53 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { OrbitControls, Environment } from '@react-three/drei';
+import { OrbitControls, Environment, Lightformer } from '@react-three/drei';
+import { useFrame, useThree } from '@react-three/fiber';
 import { Rover } from './Rover';
-import { useThree } from '@react-three/fiber';
 
 interface RoverSceneProps {
     onLoaded?: () => void;
     mousePosition?: { x: number; y: number };
+    /** When true the reveal animation (camera dolly + assembly) starts. */
+    start?: boolean;
 }
 
-export function RoverScene({ onLoaded, mousePosition }: RoverSceneProps) {
+export function RoverScene({ onLoaded, mousePosition, start = false }: RoverSceneProps) {
     const [zoomEnabled, setZoomEnabled] = useState(false);
 
     const { camera, size } = useThree();
+    const baseZ = useRef(4.5);
+    const startTime = useRef<number | null>(null);
 
     useEffect(() => {
-        const adjustCamera = () => {
-            const aspect = size.width / size.height;
-            const baseDistance = 4.5;
+        const aspect = size.width / size.height;
+        const nextBase = aspect < 1 ? 4.5 / aspect : 4.5;
+        baseZ.current = nextBase;
 
-            if (aspect < 1) {
-                // Portrait: move camera back to fit width
-                camera.position.z = baseDistance / aspect;
-            } else {
-                camera.position.z = baseDistance;
-            }
-            camera.updateProjectionMatrix();
-        };
+        if (!start) {
+            camera.position.z = nextBase * 1.25;
+            startTime.current = null;
+        }
+        camera.updateProjectionMatrix();
+    }, [camera, size, start]);
 
-        adjustCamera();
-    }, [camera, size]);
+    // Cinematic dolly: start slightly further away and glide in as the rover assembles.
+    useFrame((state) => {
+        const base = baseZ.current;
+
+        if (!start) {
+            camera.position.z = base * 1.25;
+            startTime.current = null;
+            return;
+        }
+
+        if (startTime.current === null) {
+            startTime.current = state.clock.getElapsedTime();
+        }
+
+        const progress = Math.min((state.clock.getElapsedTime() - startTime.current) / 2.6, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        camera.position.z = base * (1.25 - 0.25 * eased);
+    });
 
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => e.key === 'Control' && setZoomEnabled(true);
@@ -59,16 +77,14 @@ export function RoverScene({ onLoaded, mousePosition }: RoverSceneProps) {
     return (
         <>
             <ambientLight intensity={0.5} />
-            <directionalLight
-                position={[10, 10, 5]}
-                intensity={1}
-                castShadow
-                shadow-mapSize={[1024, 1024]}
-                shadow-bias={-0.0001}
-            />
+            <directionalLight position={[10, 10, 5]} intensity={1} />
 
-            {/* Optional: Add environment for better metal reflections */}
-            <Environment preset="city" />
+            {/* Local, procedurally-generated environment (no remote HDRI request). */}
+            <Environment resolution={64} frames={1}>
+                <Lightformer intensity={2} position={[0, 6, -9]} scale={[12, 12, 1]} />
+                <Lightformer intensity={1.2} position={[-6, 2, -1]} rotation-y={Math.PI / 2} scale={[20, 0.1, 1]} />
+                <Lightformer intensity={1.2} position={[6, -2, 1]} rotation-y={-Math.PI / 2} scale={[20, 1, 1]} />
+            </Environment>
 
             {!isMobile && (
                 <OrbitControls enableZoom={zoomEnabled} enablePan={false} enableRotate={false} />
@@ -79,7 +95,7 @@ export function RoverScene({ onLoaded, mousePosition }: RoverSceneProps) {
                 onLoaded={onLoaded}
                 mousePosition={effectiveMousePosition}
                 isMobile={isMobile}
-
+                start={start}
             />
         </>
     );

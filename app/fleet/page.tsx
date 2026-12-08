@@ -9,8 +9,7 @@ import { droneData, roverData } from "@/data/site-data"
 // Every rover and drone in 3D. The home page only loads the latest of each and
 // links here (in a new tab) so these heavier models never slow it down.
 // Each viewer only mounts its canvas once it scrolls near the screen.
-const RoverViewer = dynamic(() => import("@/components/RoverViewer"), { ssr: false })
-const DroneViewer = dynamic(() => import("@/components/DroneViewer"), { ssr: false })
+const ModelViewer = dynamic(() => import("@/components/three").then((m) => m.ModelViewer), { ssr: false })
 
 type FleetItem = {
   id: string
@@ -47,8 +46,7 @@ function SpecList({ title, specs }: { title: string; specs: string[] }) {
 }
 
 // Same layout as the home page: specs | model | features
-function FleetEntry({ item, kind }: { item: FleetItem; kind: "rover" | "drone" }) {
-  const Viewer = kind === "rover" ? RoverViewer : DroneViewer
+function FleetEntry({ item }: { item: FleetItem }) {
   return (
     // Width matches the grid below (300 + 460 + 300 + two 40px gaps) so the year lines up with the specs card
     <div className="w-full lg:max-w-[1140px] mx-auto space-y-6">
@@ -65,7 +63,7 @@ function FleetEntry({ item, kind }: { item: FleetItem; kind: "rover" | "drone" }
 
       <div className="order-1 lg:order-2 relative aspect-square w-full max-w-[460px] mx-auto rounded-3xl glass overflow-hidden border border-white/5">
         <div className="absolute inset-0 z-10">
-          <Viewer modelPath={item.modelPath} rotation={item.rotation} position={item.position} scale={item.scale} />
+          <ModelViewer modelPath={item.modelPath} rotation={item.rotation} position={item.position} scale={item.scale} />
         </div>
         <div className="pointer-events-none absolute top-0 left-0 right-0 z-20 p-5 flex flex-col items-center gap-1 bg-gradient-to-b from-black/90 via-black/50 to-transparent">
           <div className="flex items-center justify-center gap-3">
@@ -87,7 +85,7 @@ function FleetEntry({ item, kind }: { item: FleetItem; kind: "rover" | "drone" }
   )
 }
 
-function FleetSection({ id, title, subtitle, items, kind }: { id: string; title: string; subtitle: string; items: FleetItem[]; kind: "rover" | "drone" }) {
+function FleetSection({ id, title, subtitle, items }: { id: string; title: string; subtitle: string; items: FleetItem[] }) {
   return (
     <section id={id} className="scroll-mt-24 px-6 md:px-10 lg:px-16 py-16 max-w-7xl mx-auto space-y-16">
       <div className="text-center">
@@ -98,7 +96,7 @@ function FleetSection({ id, title, subtitle, items, kind }: { id: string; title:
         <p className="text-muted-foreground text-sm">{subtitle}</p>
       </div>
       {items.map((item) => (
-        <FleetEntry key={item.id} item={item} kind={kind} />
+        <FleetEntry key={item.id} item={item} />
       ))}
     </section>
   )
@@ -132,8 +130,8 @@ export default function FleetPage() {
         </nav>
       </header>
 
-      <FleetSection id="rovers" title="Our Rovers" subtitle={`${rovers.length} Generations of Innovation`} items={rovers} kind="rover" />
-      <FleetSection id="drones" title="Our Drones" subtitle={`${drones.length} Generations of Innovation`} items={drones} kind="drone" />
+      <FleetSection id="rovers" title="Our Rovers" subtitle={`${rovers.length} Generations of Innovation`} items={rovers} />
+      <FleetSection id="drones" title="Our Drones" subtitle={`${drones.length} Generations of Innovation`} items={drones} />
 
       <Footer />
     </main>

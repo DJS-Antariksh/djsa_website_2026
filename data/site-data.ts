@@ -77,7 +77,7 @@ export const roverData: RoverIteration[] = [
     name: "Avyaan",
     generation: 4,
     year: "2025-2026",
-    modelPath: "/models/avyaan-optimized.glb",
+    modelPath: "/models/avyaan-web.glb",
     leftSpecs: ["Weight: 65 kg", "1140mm X 885mm", "ZED2i, Intel Stereo camera, Logitech camera", "Max speed: 1.0 m/s"],
     rightSpecs: ["Four Wheel Independent Steering System", "Can climb inclination upto 60 degree", "5-DOF robotic arm", "Double-Ackermann, Spot Turn and Crabbing Motion", "On-board Spectrometer"],
     rotation: [0, -Math.PI / 2, 0], // Spun -90 degrees horizontally (adjusted to face viewer)

@@ -6,7 +6,8 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
-    "start": "next start"
+    "start": "next start",
+    "optimize:hero": "gltf-transform optimize models-src/avyaan-source.glb public/models/avyaan-web.glb --compress draco --flatten false --join false --instance false --simplify true --simplify-ratio 0.25 --simplify-error 0.001 --palette false --texture-compress false --resample false --prune true"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

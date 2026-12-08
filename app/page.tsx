@@ -5,9 +5,7 @@ import dynamic from "next/dynamic"
 import NavBar from "@/sections/nav-bar"
 import HeroSection from "@/sections/hero-section"
 import LoadingPage from "@/sections/loading-page4"
-import { achievementsData, sponsorsData, sponsorsDataBottom, teamDataByYear } from "@/data/site-data"
-import { useGLTF } from "@react-three/drei"
-import { useWarmModels } from "@/lib/useWarmModels"
+import DeferredSection from "@/components/DeferredSection"
 
 
 const AboutSection = dynamic(() => import("@/sections/about-section"), { ssr: false })
@@ -34,21 +32,6 @@ const ContactUs = dynamic(() => import("@/sections/contact-us"), { ssr: false })
 
 const Footer = dynamic(() => import("@/sections/footer"), { ssr: false })
 
-const sectionPrefetchers = [
-  () => import("@/sections/about-section"),
-  () => import("@/sections/MissionVisionSection"),
-  () => import("@/sections/our-rover"),
-  () => import("@/sections/our-drone"),
-  () => import("@/sections/departments"),
-  () => import("@/sections/team"),
-  () => import("@/sections/achievements"),
-  () => import("@/sections/sponsors"),
-  () => import("@/sections/videos"),
-  () => import("@/sections/instagram"),
-  () => import("@/sections/contact-us"),
-  () => import("@/sections/footer"),
-]
-
 const CRITICAL_IMAGE_URLS = [
   "/brand/AntarikshLogo.png", // visible immediately on first paint
 ]
@@ -60,40 +43,6 @@ const ABOUT_2026_IMAGE_URLS = [
   "/aboutus_images/ERC_2026.webp",
   "/aboutus_images/about_2026_1.webp",
 ]
-
-const STATIC_IMAGE_URLS = [
-  "/linkedin.svg",
-  "/side_rover1.png",
-  "/aboutus_images/IRC25_exhibition.jpg",
-  "/aboutus_images/ERC_2025_TRADS.jpg",
-  "/aboutus_images/about7.jpg",
-  "/aboutus_images/about6.jpg",
-  "/aboutus_images/about4.jpg",
-  "/aboutus_images/about3.jpg",
-  "/aboutus_images/about2.jpg",
-  "/aboutus_images/about1.jpg",
-  "/missionandvision_images/missionandvision1.jpg",
-  "/missionandvision_images/missionandvision2.jpg",
-  "/missionandvision_images/missionandvision3.jpg",
-  "/missionandvision_images/missionandvision4.jpg",
-  "/missionandvision_images/missionandvision5.jpg",
-  "/missionandvision_images/missionandvision7.jpg",
-]
-
-const TEAM_IMAGE_URLS = Object.values(teamDataByYear)
-  .flatMap((members) => members.map((m) => m.image).filter(Boolean))
-
-const ACHIEVEMENT_IMAGE_URLS = achievementsData.map((a) => a.image).filter(Boolean)
-const SPONSOR_IMAGE_URLS = [...sponsorsData, ...sponsorsDataBottom].map((s) => s.logo).filter(Boolean)
-
-const NON_BLOCKING_IMAGE_URLS = Array.from(
-  new Set([
-    ...STATIC_IMAGE_URLS,
-    ...TEAM_IMAGE_URLS,
-    ...ACHIEVEMENT_IMAGE_URLS,
-    ...SPONSOR_IMAGE_URLS,
-  ]),
-).filter((url) => !CRITICAL_IMAGE_URLS.includes(url))
 
 function preloadImages(urls: string[]) {
   return Promise.all(
@@ -109,16 +58,6 @@ function preloadImages(urls: string[]) {
   )
 }
 
-// Models to warm up (excluding hero which loads immediately)
-const WARMUP_MODELS = [
-  "/models/prayan_draco.glb",
-  "/models/abhyan_draco.glb",
-  "/models/vidyaanAR-v3_draco.glb",
-  "/models/akshayaan-compressed.glb",
-  "/models/nabhyaan.glb",
-  "/models/jatayu_compressed.glb",
-]
-
 export default function Home() {
   const [isModelReady, setIsModelReady] = useState(false)
   const [showPage, setShowPage] = useState(false)
@@ -128,21 +67,10 @@ export default function Home() {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
     return !motionQuery.matches
   })
-  const [isPending, startTransition] = useTransition()
-
-
-
-  // Warm up lower sections as soon as the rover model finishes loading
-  useEffect(() => {
-    if (!isModelReady) return
-    sectionPrefetchers.forEach((load) => {
-      load().catch(() => { })
-    })
-  }, [isModelReady])
+  const [, startTransition] = useTransition()
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const widthQuery = window.matchMedia("(min-width: 1024px)")
 
     const update = () => {
       const allow = !motionQuery.matches
@@ -170,11 +98,9 @@ export default function Home() {
     }
 
     add(motionQuery, update)
-    add(widthQuery, update)
 
     return () => {
       remove(motionQuery, update)
-      remove(widthQuery, update)
     }
   }, [])
 
@@ -189,10 +115,12 @@ export default function Home() {
     }
   }, [])
 
-  // Warm the first (2026) About carousel photos in parallel with the loader.
+  // Warm the first (2026) About carousel photos only after the hero is revealed,
+  // so they do not compete with the hero model for bandwidth.
   useEffect(() => {
+    if (!showPage) return
     preloadImages(ABOUT_2026_IMAGE_URLS)
-  }, [])
+  }, [showPage])
 
   useEffect(() => {
     if (enableHero3D) {
@@ -226,50 +154,53 @@ export default function Home() {
         }`}>
 
         {/* Hero must stay mounted so the GLB can load while the loader is visible */}
-        <HeroSection enable3D={enableHero3D} onModelLoaded={() => setIsModelReady(true)} />
+        <HeroSection
+          enable3D={enableHero3D}
+          revealed={showPage}
+          onModelLoaded={() => setIsModelReady(true)}
+        />
 
         {showPage && (
           <div className="transition-opacity duration-500 opacity-100">
             <NavBar />
             <AboutSection />
-            <MissionVisionSection />
-            <OurRover />
-            <OurDrone />
-            <Departments />
-            <Team />
-            <Achievements />
-            <Sponsors />
-            <Videos />
-            <Instagram />
-            <ContactUs />
-            <Footer />
+            <DeferredSection id="mission-vision" minHeight="85vh">
+              <MissionVisionSection />
+            </DeferredSection>
+            <DeferredSection id="rover" minHeight="100vh">
+              <OurRover />
+            </DeferredSection>
+            <DeferredSection id="drone" minHeight="100vh">
+              <OurDrone />
+            </DeferredSection>
+            <DeferredSection id="departments" minHeight="100vh">
+              <Departments />
+            </DeferredSection>
+            <DeferredSection id="team" minHeight="100vh">
+              <Team />
+            </DeferredSection>
+            <DeferredSection id="achievements" minHeight="90vh">
+              <Achievements />
+            </DeferredSection>
+            <DeferredSection id="sponsors" minHeight="80vh">
+              <Sponsors />
+            </DeferredSection>
+            <DeferredSection id="videos" minHeight="90vh">
+              <Videos />
+            </DeferredSection>
+            <DeferredSection id="instagram" minHeight="90vh">
+              <Instagram />
+            </DeferredSection>
+            <DeferredSection id="contact" minHeight="70vh">
+              <ContactUs />
+            </DeferredSection>
+            <DeferredSection minHeight="40vh">
+              <Footer />
+            </DeferredSection>
           </div>
         )}
       </main>
     </>
   );
-}
-
-type SectionPlaceholderProps = {
-  id: string
-  title: string
-  tall?: boolean
-  compact?: boolean
-}
-
-function SectionPlaceholder({ id, title, tall, compact }: SectionPlaceholderProps) {
-  return (
-    <section
-      id={id}
-      className={`w-full ${tall ? "min-h-[80vh]" : compact ? "min-h-[20vh]" : "min-h-[55vh]"} flex items-center justify-center px-6`}
-    >
-      <div className="w-full max-w-5xl rounded-3xl border border-white/10 bg-white/5 p-6 text-center">
-        <p className="text-sm text-muted-foreground">Loading {title}...</p>
-        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/5">
-          <div className="h-full w-1/3 animate-pulse bg-primary/40" />
-        </div>
-      </div>
-    </section>
-  )
 }
 

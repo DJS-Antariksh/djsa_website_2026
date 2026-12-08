@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Orbitron, Space_Grotesk } from "next/font/google"
 import "./globals.css"
 import { Toaster } from "sonner"
-import CanvasLoader from "@/components/canvas-loader"
 
 const orbitron = Orbitron({
   subsets: ["latin"],

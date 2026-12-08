@@ -1,10 +1,13 @@
 'use client';
 import React, { useLayoutEffect, useEffect, useRef, useState, useMemo } from 'react';
-import { useFrame, ThreeElements, useThree, useLoader } from '@react-three/fiber';
+import { useFrame, ThreeElements, useThree } from '@react-three/fiber';
+import { useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import { GLTFLoader, DRACOLoader } from 'three-stdlib';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { HERO_MODEL } from '@/lib/three-config';
 
+// Start the download as soon as this chunk is evaluated, rather than waiting
+// for the first render. The same cached model is reused by the rover section.
+useGLTF.preload(HERO_MODEL);
 
 type InitialTransform = { position: THREE.Vector3; rotation: THREE.Euler };
 
@@ -13,24 +16,19 @@ type RoverProps = ThreeElements['group'] & {
     mousePosition?: { x: number; y: number };
     isMobile?: boolean;
     hasInteracted?: boolean; // New prop
-}
+    /** When true the assembly animation starts. Until then the rover stays exploded. */
+    start?: boolean;
+};
 
-export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, ...props }: RoverProps) {
-    // Use GLTFLoader with DRACOLoader for optimized loading of compressed models
-    const { scene } = useLoader(GLTFLoader, '/models/avyaan_draco.glb', (loader: GLTFLoader) => {
-        const dracoLoader = new DRACOLoader();
-        // Use Google's CDN for Draco decoders - efficient and cached
-        dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
-        // Optional: Configure decoder config if needed
-        // dracoLoader.setDecoderConfig({ type: 'js' });
-        loader.setDRACOLoader(dracoLoader);
-        loader.setMeshoptDecoder(MeshoptDecoder);
-    });
+export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, start = false, ...props }: RoverProps) {
+    // Shared with the home-page rover viewer, so the model is only downloaded once.
+    const { scene } = useGLTF(HERO_MODEL);
     const groupRef = useRef<THREE.Group>(null);
 
     // Store original transforms for each mesh
     const initialTransforms = useRef<Record<string, InitialTransform>>({});
     const explosionOffsets = useRef<Record<string, THREE.Vector3>>({});
+    const assemblyDelays = useRef<Record<string, number>>({});
     const allMeshesRef = useRef<THREE.Mesh[]>([]);
 
     // Animation state
@@ -40,7 +38,8 @@ export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, ...pro
 
     // Configuration
     const EXPLOSION_DISTANCE = 4;
-    const ANIMATION_DURATION = 4;
+    const ANIMATION_DURATION = 4.2;
+    const BASE_Y = -0.3;
 
     // Clone the scene to avoid conflicts - use useMemo to prevent re-cloning on every render
     const clonedScene = useMemo(() => {
@@ -66,6 +65,7 @@ export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, ...pro
         allMeshesRef.current = [];
         initialTransforms.current = {};
         explosionOffsets.current = {};
+        assemblyDelays.current = {};
 
         // Traverse and cache all mesh transforms
         clonedScene.traverse((child) => {
@@ -107,6 +107,10 @@ export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, ...pro
                 }
 
                 explosionOffsets.current[mesh.uuid] = direction.multiplyScalar(EXPLOSION_DISTANCE);
+
+                // Stagger parts over the first ~35% of the timeline. Deterministic
+                // so the assembly looks the same on every visit.
+                assemblyDelays.current[mesh.uuid] = ((seed * 37) % 100) / 100 * 0.35;
             }
         });
 
@@ -131,19 +135,21 @@ export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, ...pro
         }
     }, [clonedScene, onLoaded]);
 
-    // Start assembly animation after short delay
+    // Start assembly only once the loader has revealed the page.
     useEffect(() => {
-        if (phase === 'exploded') {
-            const timer = setTimeout(() => {
-                setPhase('assembling');
-            }, 300);
-            return () => clearTimeout(timer);
-        }
-    }, [phase]);
+        if (!start || phase !== 'exploded') return;
+        const timer = setTimeout(() => {
+            setPhase('assembling');
+        }, 150);
+        return () => clearTimeout(timer);
+    }, [start, phase]);
 
     const { invalidate } = useThree();
 
-    useFrame((state) => {
+    useFrame((state, delta) => {
+        const group = groupRef.current;
+        if (!group) return;
+
         // Assembly animation
         if (phase === 'assembling') {
             invalidate(); // Force rendering during animation
@@ -157,19 +163,28 @@ export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, ...pro
             // Ease-out cubic for smooth deceleration
             const eased = 1 - Math.pow(1 - progress, 3);
 
-            // Animate each mesh from exploded to assembled
+            // Animate each mesh from exploded to assembled, with a per-part stagger.
             for (const mesh of allMeshesRef.current) {
                 const initial = initialTransforms.current[mesh.uuid];
                 const offset = explosionOffsets.current[mesh.uuid];
                 if (initial && offset) {
+                    const delay = assemblyDelays.current[mesh.uuid] ?? 0;
+                    const partProgress = Math.min(Math.max((progress - delay) / (1 - delay), 0), 1);
+                    const partEased = 1 - Math.pow(1 - partProgress, 3);
+
                     mesh.position.set(
-                        initial.position.x + offset.x * (1 - eased),
-                        initial.position.y + offset.y * (1 - eased),
-                        initial.position.z + offset.z * (1 - eased)
+                        initial.position.x + offset.x * (1 - partEased),
+                        initial.position.y + offset.y * (1 - partEased),
+                        initial.position.z + offset.z * (1 - partEased)
                     );
-                    mesh.rotation.y = initial.rotation.y + Math.PI * 0.2 * (1 - eased);
+                    mesh.rotation.y = initial.rotation.y + Math.PI * 0.2 * (1 - partEased);
                 }
             }
+
+            // Camera/rover choreography: settle in from a slight turn and rise.
+            group.rotation.y = -0.32 * (1 - eased);
+            group.rotation.x = 0.06 * (1 - eased);
+            group.position.y = BASE_Y + 0.12 * (1 - eased);
 
             // Animation complete - snap to exact positions
             if (progress >= 1) {
@@ -180,31 +195,36 @@ export function Rover({ onLoaded, mousePosition, isMobile, hasInteracted, ...pro
                         mesh.rotation.copy(initial.rotation);
                     }
                 }
+                group.rotation.y = 0;
+                group.rotation.x = 0;
+                group.position.y = BASE_Y;
                 setPhase('complete');
             }
         }
 
-        // Mouse following - High sensitivity for quick response
-        if (phase === 'complete' && mousePosition && groupRef.current) {
-            // Note: Mouse updates trigger React renders which trigger frames in 'demand',
-            // but lerping is an animation, so we should invalidate until settled.
-            // For simplicity, we just invalidate if there is significant difference, 
-            // or we just trust the mouse move events to drive enough frames.
-            // But let's invalidate to be smooth.
-            invalidate();
+        if (phase === 'complete') {
+            const t = state.clock.getElapsedTime();
 
-            const targetY = mousePosition.x * Math.PI * 0.8;  // Much higher sensitivity
-            const targetX = mousePosition.y * Math.PI * 0.4;  // Much higher sensitivity
+            // Slow idle float keeps the hero alive without a heavy animation.
+            group.position.y = BASE_Y + Math.sin(t * 0.9) * 0.025;
 
-            groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetY, 0.12); // Much faster lerp
-            groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.12); // Much faster lerp
+            // Mouse following - high sensitivity, frame-rate independent damping.
+            if (mousePosition) {
+                invalidate();
+
+                const targetY = mousePosition.x * Math.PI * 0.8;
+                const targetX = mousePosition.y * Math.PI * 0.4;
+                const factor = 1 - Math.exp(-8 * delta);
+
+                group.rotation.y += (targetY - group.rotation.y) * factor;
+                group.rotation.x += (targetX - group.rotation.x) * factor;
+            }
         }
     });
 
     return (
-        <group ref={groupRef} position={[0, -0.3, 0]} {...props}>
-            <primitive object={clonedScene} />
+        <group ref={groupRef} position={[0, BASE_Y, 0]} {...props}>
+            <primitive object={clonedScene} dispose={null} />
         </group>
     );
 }
-

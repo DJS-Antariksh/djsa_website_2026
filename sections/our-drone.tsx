@@ -1,13 +1,15 @@
 "use client"
 
 import { useRef } from "react"
+import dynamic from "next/dynamic"
 import FuturisticCard from "@/components/ui/FuturisticCard"
 import { droneData } from "@/data/site-data"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import DroneViewer from "@/components/DroneViewer"
 import FleetLinkButton from "@/components/ui/FleetLinkButton"
+
+const ModelViewer = dynamic(() => import("@/components/three").then((m) => m.ModelViewer), { ssr: false })
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -85,7 +87,7 @@ export default function OurDrone() {
             {/* Drone display */}
             <div className="w-full h-full rounded-3xl glass overflow-hidden relative shadow-2xl border border-white/5">
               <div className="absolute inset-0 z-[60]">
-                <DroneViewer
+                <ModelViewer
                   modelPath={currentDrone.modelPath}
                   rotation={currentDrone.rotation}
                   position={currentDrone.position}

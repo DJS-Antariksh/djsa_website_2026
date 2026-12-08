@@ -8,16 +8,18 @@ import Image from "next/image"
 
 // Dynamic import for the 3D scene
 const RoverCanvas = dynamic(
-  () => import('../components/three/RoverCanvas').then((mod) => mod.RoverCanvas),
+  () => import('@/components/three').then((mod) => mod.RoverCanvas),
   { ssr: false }
 )
 
 interface HeroSectionProps {
   onModelLoaded?: () => void
   enable3D?: boolean
+  /** Flips true when the loader starts fading out; drives the whole intro timeline. */
+  revealed?: boolean
 }
 
-export default function HeroSection({ onModelLoaded, enable3D = true }: HeroSectionProps) {
+export default function HeroSection({ onModelLoaded, enable3D = true, revealed = false }: HeroSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   const handleScrollToAbout = () => {
@@ -52,7 +54,7 @@ export default function HeroSection({ onModelLoaded, enable3D = true }: HeroSect
         <div className="absolute inset-0 z-0">
           <div className="w-full h-full">
             {enable3D ? (
-              <RoverCanvas onLoaded={onModelLoaded} />
+              <RoverCanvas onLoaded={onModelLoaded} start={revealed} />
             ) : (
               <div className="relative h-full w-full">
                 <Image
@@ -73,11 +75,11 @@ export default function HeroSection({ onModelLoaded, enable3D = true }: HeroSect
           {/* Title */}
           <motion.h1
             initial={{ y: 0, opacity: 0 }}
-            animate={{ y: "-25vh", opacity: 1 }}
-            transition={{
-              y: { duration: 4, ease: "easeOut", delay: 2 },
-              opacity: { duration: 0.5 }
-            }}
+            animate={revealed ? { y: "-25vh", opacity: 1 } : { y: 0, opacity: 0 }}
+            transition={revealed ? {
+              y: { duration: 2.6, ease: "easeOut", delay: 0.35 },
+              opacity: { duration: 0.7, delay: 0.2 }
+            } : { duration: 0.2 }}
             whileHover={{
               scale: 1.05,
               textShadow: "0px 0px 16px rgba(90,160,255,0.35)",
@@ -98,22 +100,22 @@ export default function HeroSection({ onModelLoaded, enable3D = true }: HeroSect
           {/* Blue Line */}
           <motion.div
             initial={{ y: 0, opacity: 0 }}
-            animate={{ y: "-25vh", opacity: 1 }}
-            transition={{
-              y: { duration: 4, ease: "easeOut", delay: 2 },
-              opacity: { duration: 0.5, delay: 0.2 }
-            }}
+            animate={revealed ? { y: "-25vh", opacity: 1 } : { y: 0, opacity: 0 }}
+            transition={revealed ? {
+              y: { duration: 2.6, ease: "easeOut", delay: 0.5 },
+              opacity: { duration: 0.7, delay: 0.35 }
+            } : { duration: 0.2 }}
             className="h-1 w-24 md:w-48 bg-gradient-to-r from-transparent via-[var(--primary)] to-transparent mb-1 md:mb-0.5"
           />
 
           {/* Tagline */}
           <motion.p
             initial={{ y: 0, opacity: 0 }}
-            animate={{ y: "-25vh", opacity: 1 }}
-            transition={{
-              y: { duration: 4, ease: "easeOut", delay: 2.3 },
-              opacity: { duration: 0.5, delay: 0.3 }
-            }}
+            animate={revealed ? { y: "-25vh", opacity: 1 } : { y: 0, opacity: 0 }}
+            transition={revealed ? {
+              y: { duration: 2.6, ease: "easeOut", delay: 0.65 },
+              opacity: { duration: 0.7, delay: 0.5 }
+            } : { duration: 0.2 }}
             whileHover={{
               scale: 1.03,
               textShadow: "0px 0px 12px rgba(255,255,255,0.25)",
@@ -130,8 +132,8 @@ export default function HeroSection({ onModelLoaded, enable3D = true }: HeroSect
           {/* Scroll Indicator */}
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 6.5 }}
+            animate={{ opacity: revealed ? 1 : 0 }}
+            transition={{ delay: revealed ? 2.4 : 0, duration: 0.6 }}
             className="absolute bottom-10 left-1/2 -translate-x-1/2 pointer-events-auto cursor-pointer"
             onClick={handleScrollToAbout}
           >

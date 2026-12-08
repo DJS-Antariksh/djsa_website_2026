@@ -1,13 +1,15 @@
 "use client"
 
 import { useRef } from "react"
+import dynamic from "next/dynamic"
 import FuturisticCard from "@/components/ui/FuturisticCard"
 import { roverData } from "@/data/site-data"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import RoverViewer from "@/components/RoverViewer"
 import FleetLinkButton from "@/components/ui/FleetLinkButton"
+
+const ModelViewer = dynamic(() => import("@/components/three").then((m) => m.ModelViewer), { ssr: false })
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -89,7 +91,7 @@ export default function OurRover() {
 
               {/* 3. Rover Viewer (Highest) */}
               <div className="absolute inset-0 z-[60] rounded-3xl overflow-hidden">
-                <RoverViewer
+                <ModelViewer
                   modelPath={currentRover.modelPath}
                   rotation={currentRover.rotation}
                   position={currentRover.position}

@@ -6,9 +6,11 @@ import { isIOS } from "@/utils/isIOS";
 
 interface RoverCanvasProps {
     onLoaded?: () => void;
+    /** When true, start the reveal animation (assembly + camera dolly). */
+    start?: boolean;
 }
 
-function RoverCanvasComponent({ onLoaded }: RoverCanvasProps) {
+function RoverCanvasComponent({ onLoaded, start = false }: RoverCanvasProps) {
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
     const [inView, setInView] = useState(false);
     const [hasAppeared, setHasAppeared] = useState(false);
@@ -58,7 +60,7 @@ function RoverCanvasComponent({ onLoaded }: RoverCanvasProps) {
                 >
                     <Suspense fallback={null}>
                         <PerspectiveCamera makeDefault position={[0, 0, 4.5]} fov={45} />
-                        <RoverScene onLoaded={onLoaded} mousePosition={mousePosition} />
+                        <RoverScene onLoaded={onLoaded} mousePosition={mousePosition} start={start} />
                     </Suspense>
                 </Canvas>
             ) : null}
