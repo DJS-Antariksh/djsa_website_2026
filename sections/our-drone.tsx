@@ -92,6 +92,7 @@ export default function OurDrone() {
                   rotation={currentDrone.rotation}
                   position={currentDrone.position}
                   scale={currentDrone.scale}
+                  lighting={currentDrone.lighting}
                 />
               </div>
 

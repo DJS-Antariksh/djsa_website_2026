@@ -96,6 +96,7 @@ export default function OurRover() {
                   rotation={currentRover.rotation}
                   position={currentRover.position}
                   scale={currentRover.scale}
+                  lighting={currentRover.lighting}
                 />
               </div>
 

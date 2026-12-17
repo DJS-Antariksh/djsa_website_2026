@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import FuturisticCard from "@/components/ui/FuturisticCard"
 import Footer from "@/sections/footer"
-import { droneData, roverData } from "@/data/site-data"
+import { droneData, roverData, type ModelLightingProfile } from "@/data/site-data"
 
 // Every generation in 3D. The home page only loads the latest rover/drone and
 // links here (in a new tab) so these heavier models never slow it down.
@@ -25,6 +25,7 @@ type FleetItem = {
   rotation?: [number, number, number]
   position?: [number, number, number]
   scale?: [number, number, number] | number
+  lighting?: ModelLightingProfile
 }
 
 const rovers: FleetItem[] = roverData.map((r) => ({ ...r, badge: `GEN ${r.generation}` }))
@@ -84,7 +85,7 @@ function FleetEntry({ item }: { item: FleetItem }) {
 
         <div className="order-1 lg:order-2 relative aspect-square w-full max-w-[460px] mx-auto rounded-3xl glass overflow-hidden border border-white/5">
           <div className="absolute inset-0 z-10">
-            <ModelViewer modelPath={item.modelPath} rotation={item.rotation} position={item.position} scale={item.scale} />
+            <ModelViewer modelPath={item.modelPath} rotation={item.rotation} position={item.position} scale={item.scale} lighting={item.lighting} />
           </div>
           <div className="pointer-events-none absolute top-0 left-0 right-0 z-20 p-5 flex flex-col items-center gap-1 bg-gradient-to-b from-black/90 via-black/50 to-transparent">
             <div className="flex items-center justify-center gap-3">

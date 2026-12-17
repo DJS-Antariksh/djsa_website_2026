@@ -1,5 +1,31 @@
 // Site data for DJS Antariksh website
 
+export type ModelStagePreset = "rembrandt" | "portrait" | "upfront" | "soft"
+
+/**
+ * Optional per-model tuning for the shared 3D viewer. Models exported through
+ * gltfpack's material palette can lose sensible metalness/roughness values; these
+ * knobs correct that at runtime without touching the GLB or its textures.
+ */
+export interface ModelLightingProfile {
+  /** Multiplier for material.metalness (multiplied again by the metallic-roughness map). */
+  metalnessScale?: number
+  /** Multiplier for material.roughness. */
+  roughnessScale?: number
+  /** Strength of environment reflections for the model's materials. */
+  envMapIntensity?: number
+  /** KHR_materials_specular specular intensity override. */
+  specularIntensity?: number
+  /** Clamp specularColor channels down to this value (1 = physically sensible). */
+  specularColorClamp?: number
+  /** Override Stage's light rig intensity (default 0.5). */
+  stageIntensity?: number
+  /** Override Stage's light rig preset (default "rembrandt"). */
+  stagePreset?: ModelStagePreset
+  /** Add a cool rim + warm fill light to define the silhouette. */
+  rimLight?: boolean
+}
+
 export interface RoverIteration {
   id: string
   name: string
@@ -11,6 +37,7 @@ export interface RoverIteration {
   rotation?: [number, number, number]
   position?: [number, number, number]
   scale?: [number, number, number] | number
+  lighting?: ModelLightingProfile
 }
 
 export interface DroneIteration {
@@ -24,6 +51,7 @@ export interface DroneIteration {
   rotation?: [number, number, number]
   position?: [number, number, number]
   scale?: [number, number, number] | number
+  lighting?: ModelLightingProfile
 }
 
 export interface TeamMember {
@@ -107,6 +135,17 @@ export const roverData: RoverIteration[] = [
     modelPath: "/models/abhyan-optimized.glb",
     leftSpecs: ["Weight: 59 kg", "1056.83mm X 816.6mm", "ZED2, Intel Depth camera, Logitech camera", "Max speed: 1.0 m/s"],
     rightSpecs: ["Double-Rocker Suspension System", "Can climb inclination upto 60 degree", "On-board Science lab", "Robotic Arm Integration"],
+    // This gltfpack export collapsed into mostly fully-metallic palette
+    // materials with no normal maps, so it read dark under the shared city HDRI.
+    lighting: {
+      metalnessScale: 0.35,
+      envMapIntensity: 1.6,
+      specularIntensity: 0.8,
+      specularColorClamp: 1,
+      stageIntensity: 0.75,
+      stagePreset: "soft",
+      rimLight: true,
+    },
   },
   {
     id: "Prayaan",
