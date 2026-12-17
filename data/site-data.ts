@@ -202,7 +202,7 @@ export const teamDataByYear: Record<string, TeamMember[]> = {
     { id: "vidit", name: "Vidit Thakkar", role: "Captain", level: "captain", image: "/images_of_team_members/2026-2027/Vidit_Thakkar.webp", linkedin: "https://www.linkedin.com/in/vidit-thakkar-a929ba310/" },
     { id: "varun", name: "Varun Danturi", role: "Vice Captain", level: "lead", image: "/images_of_team_members/2026-2027/Varun_Danturi.webp", linkedin: "https://www.linkedin.com/in/var-d007/" },
     { id: "milee", name: "Milee Dugar", role: "Team Manager", level: "lead", image: "/images_of_team_members/2026-2027/Milee_Dugar.webp", linkedin: "https://www.linkedin.com/in/milee-dugar-b55149314/" },
-    { id: "romir", name: "Romir Naik", role: "Vice Captain", level: "lead", image: "/images_of_team_members/2026-2027/Romir_Naik.webp", linkedin: "" },
+    { id: "romir", name: "Romir Naik", role: "Vice Captain", level: "lead", image: "/images_of_team_members/2026-2027/Romir_Naik.webp", linkedin: "https://www.linkedin.com/in/romir-naik-11552233b" },
     { id: "vihaan", name: "Vihaan Raut", role: "Electronics Head", level: "department", image: "/images_of_team_members/2026-2027/Vihaan_Raut.webp", linkedin: "https://www.linkedin.com/in/vihaan-raut/" },
     { id: "kuvam", name: "Kuvam Moitra", role: "Mechanical Head", level: "department", image: "/images_of_team_members/2026-2027/Kuvam_Moitra.webp", linkedin: "https://www.linkedin.com/in/kuvam-moitra-ab2495247/" },
     { id: "nihaal", name: "Nihaal Bhanushali", role: "Coding Head", level: "department", image: "/images_of_team_members/2026-2027/Nihaal_Bhanushali.webp", linkedin: "https://www.linkedin.com/in/nihaal-bhanushali-a1a22832b/" },

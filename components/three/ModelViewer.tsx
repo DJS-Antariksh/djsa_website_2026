@@ -3,8 +3,6 @@
 import { Suspense, memo, useEffect, useMemo, useRef, useState } from "react"
 import { Canvas } from "@react-three/fiber"
 import {
-    Environment,
-    Lightformer,
     OrbitControls,
     PerspectiveCamera,
     Stage,
@@ -107,8 +105,7 @@ function ModelViewerComponent({ modelPath, rotation, position, scale }: ModelVie
                             key={modelPath}
                             adjustCamera={1.2}
                             intensity={0.5}
-                            environment={null}
-                            shadows={false}
+                            environment="city"
                             preset="rembrandt"
                         >
                             <Model
@@ -118,23 +115,6 @@ function ModelViewerComponent({ modelPath, rotation, position, scale }: ModelVie
                                 scale={scale}
                             />
                         </Stage>
-
-                        {/* Local reflection environment — no remote HDRI request. */}
-                        <Environment resolution={64} frames={1}>
-                            <Lightformer intensity={2} position={[0, 6, -9]} scale={[12, 12, 1]} />
-                            <Lightformer
-                                intensity={1.2}
-                                position={[-6, 2, -1]}
-                                rotation-y={Math.PI / 2}
-                                scale={[20, 0.1, 1]}
-                            />
-                            <Lightformer
-                                intensity={1.2}
-                                position={[6, -2, 1]}
-                                rotation-y={-Math.PI / 2}
-                                scale={[20, 1, 1]}
-                            />
-                        </Environment>
 
                         <OrbitControls
                             makeDefault

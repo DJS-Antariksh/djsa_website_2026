@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { OrbitControls, Environment, Lightformer } from '@react-three/drei';
+import { OrbitControls, Environment } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import { Rover } from './Rover';
 
@@ -77,14 +77,16 @@ export function RoverScene({ onLoaded, mousePosition, start = false }: RoverScen
     return (
         <>
             <ambientLight intensity={0.5} />
-            <directionalLight position={[10, 10, 5]} intensity={1} />
+            <directionalLight
+                position={[10, 10, 5]}
+                intensity={1}
+                castShadow
+                shadow-mapSize={[1024, 1024]}
+                shadow-bias={-0.0001}
+            />
 
-            {/* Local, procedurally-generated environment (no remote HDRI request). */}
-            <Environment resolution={64} frames={1}>
-                <Lightformer intensity={2} position={[0, 6, -9]} scale={[12, 12, 1]} />
-                <Lightformer intensity={1.2} position={[-6, 2, -1]} rotation-y={Math.PI / 2} scale={[20, 0.1, 1]} />
-                <Lightformer intensity={1.2} position={[6, -2, 1]} rotation-y={-Math.PI / 2} scale={[20, 1, 1]} />
-            </Environment>
+            {/* Optional: Add environment for better metal reflections */}
+            <Environment preset="city" />
 
             {!isMobile && (
                 <OrbitControls enableZoom={zoomEnabled} enablePan={false} enableRotate={false} />
