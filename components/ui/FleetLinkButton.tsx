@@ -1,7 +1,7 @@
 import { ExternalLink } from "lucide-react"
 
 // Sits under the home-page rover/drone viewer. The full set of 3D models lives
-// on /fleet, opened in a new tab so their loading never slows down the home page.
+// on the /fleet/rovers and /fleet/drones pages, opened in a new tab so their loading never slows down the home page.
 export default function FleetLinkButton({ href, label }: { href: string; label: string }) {
   return (
     <div className="flex justify-center mt-6">

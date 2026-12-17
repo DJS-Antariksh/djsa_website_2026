@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
+import { getImageProps } from "next/image"
 import { useRouter } from "next/navigation"
 import { Instagram, Facebook, Linkedin, Youtube, Mail, MapPin, ExternalLink } from "lucide-react"
 import { FloatingDock } from "@/components/ui/floating-dock"
@@ -9,6 +9,24 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
+
+// Art-directed Mars background. Using <picture> instead of two stacked <Image>s
+// means the browser only downloads the asset for the active breakpoint.
+const marsImageCommon = {
+  alt: "",
+  fill: true,
+  sizes: "100vw",
+  quality: 85,
+  style: { objectFit: "cover" as const, objectPosition: "center" as const },
+}
+const { props: marsDesktopImgProps } = getImageProps({
+  ...marsImageCommon,
+  src: "/general_photos/mars_surface.png",
+})
+const { props: marsMobileImgProps } = getImageProps({
+  ...marsImageCommon,
+  src: "/general_photos/mars_surface_mobile.png",
+})
 
 const XLogo = ({ className }: { className?: string }) => (
   <svg role="img" viewBox="0 0 24 24" fill="currentColor" className={className} xmlns="http://www.w3.org/2000/svg"><title>X</title><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" /></svg>
@@ -86,30 +104,10 @@ export default function Footer() {
     <footer ref={footerRef} className="relative overflow-hidden bg-black">
       {/* Mars Surface Background */}
       <div aria-hidden="true" className="absolute inset-0 z-0 pointer-events-none select-none">
-        <Image
-          src="/general_photos/mars_surface.png"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={85}
-          className="hidden md:block object-cover object-center"
-          style={{
-            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 18%, black 42%, black 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 18%, black 42%, black 100%)",
-          }}
-        />
-        <Image
-          src="/general_photos/mars_surface_mobile.png"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={85}
-          className="block md:hidden object-cover object-center"
-          style={{
-            maskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 14%, black 34%, black 100%)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.35) 14%, black 34%, black 100%)",
-          }}
-        />
+        <picture>
+          <source media="(min-width: 768px)" srcSet={marsDesktopImgProps.srcSet} />
+          <img {...marsMobileImgProps} alt="" className="footer-mars-bg" />
+        </picture>
         <div
           className="absolute inset-0"
           style={{

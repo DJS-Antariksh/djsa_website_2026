@@ -14,7 +14,7 @@ const ModelViewer = dynamic(() => import("@/components/three").then((m) => m.Mod
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 export default function OurDrone() {
-  // Only the latest drone is loaded here; the button below it links to /fleet for the rest
+  // Only the latest drone is loaded here; the button below it links to the drones fleet page for the rest
   const containerRef = useRef<HTMLDivElement>(null)
 
   // Section Element Refs
@@ -109,7 +109,7 @@ export default function OurDrone() {
               </div>
             </div>
 
-            <FleetLinkButton href="/fleet#drones" label={`Explore all ${droneData.length} generations of our drones in 3D`} />
+            <FleetLinkButton href="/fleet/drones" label={`Explore all ${droneData.length} generations of our drones in 3D`} />
           </div>
 
           {/* Right Specs */}
