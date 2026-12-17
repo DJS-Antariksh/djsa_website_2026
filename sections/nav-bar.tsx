@@ -2,6 +2,7 @@
 
 import { useState, useEffect, memo } from "react"
 import Link from "next/link"
+import IntentPrefetchLink from "@/components/IntentPrefetchLink"
 import { usePathname } from "next/navigation"
 
 const navItems = [
@@ -83,7 +84,7 @@ function NavBarComponent() {
             About
           </Link>
 
-          <Link
+          <IntentPrefetchLink
             href="/irc"
             className={`px-3 py-2 text-sm rounded-full transition
               ${pathname === "/irc"
@@ -92,7 +93,7 @@ function NavBarComponent() {
               }`}
           >
             IRC
-          </Link>
+          </IntentPrefetchLink>
         </div>
 
         {/* ✅ DESKTOP NAV ITEMS */}
@@ -107,7 +108,7 @@ function NavBarComponent() {
           ))}
 
           {/* IRC */}
-          <Link
+          <IntentPrefetchLink
             href="/irc"
             className={`px-4 py-2 text-sm rounded-full transition
               ${pathname === "/irc"
@@ -116,10 +117,10 @@ function NavBarComponent() {
               }`}
           >
             IRC
-          </Link>
+          </IntentPrefetchLink>
 
           {/* ERC */}
-          <Link
+          <IntentPrefetchLink
             href="/erc"
             className={`px-4 py-2 text-sm rounded-full transition
               ${pathname === "/erc"
@@ -128,10 +129,10 @@ function NavBarComponent() {
               }`}
           >
             ERC
-          </Link>
+          </IntentPrefetchLink>
 
           {/* ISDC */}
-          <Link
+          <IntentPrefetchLink
             href="/isdc"
             className={`px-4 py-2 text-sm rounded-full transition
               ${pathname === "/isdc"
@@ -140,7 +141,7 @@ function NavBarComponent() {
               }`}
           >
             ISDC
-          </Link>
+          </IntentPrefetchLink>
         </div>
 
         {/* ✅ MOBILE MENU BUTTON */}
@@ -173,7 +174,7 @@ function NavBarComponent() {
             ))}
 
           {/* ERC only here */}
-          <Link
+          <IntentPrefetchLink
             href="/erc"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 rounded-xl text-sm text-center transition
@@ -183,10 +184,10 @@ function NavBarComponent() {
               }`}
           >
             ERC
-          </Link>
+          </IntentPrefetchLink>
 
           {/* ISDC */}
-          <Link
+          <IntentPrefetchLink
             href="/isdc"
             onClick={() => setMobileMenuOpen(false)}
             className={`px-3 py-2 rounded-xl text-sm text-center transition
@@ -196,7 +197,7 @@ function NavBarComponent() {
               }`}
           >
             ISDC
-          </Link>
+          </IntentPrefetchLink>
         </div>
       )}
     </header>

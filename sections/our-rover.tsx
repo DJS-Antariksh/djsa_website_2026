@@ -53,7 +53,7 @@ export default function OurRover() {
             className="text-2xl md:text-4xl font-display font-bold mb-2"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Our Latest Rover Iteration
+            Our Latest Rover
           </h2>
           <div className="mt-1 h-1 w-24 mx-auto bg-gradient-to-r from-transparent via-[var(--primary)] to-transparent" />
         </div>

@@ -569,13 +569,6 @@ export const sponsorsDataBottom: Sponsor[] = [
     url: "https://fastenerindia.com/",
   },
   {
-    id: "sponsor4",
-    name: " Rover Innovations",
-    logo: "/sponsors2026/Rover Innovations Logo final.png",
-    tier: "gold",
-    url: "https://roverinnovations.in/",
-  },
-  {
     id: "sponsor5",
     name: "SNS Fabricators",
     logo: "/sponsors2026/7_bw.png",

@@ -1,8 +1,10 @@
 "use client"
 
-import { useCallback, useEffect, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowLeft, ArrowRight } from "lucide-react"
+import { getImageLqip } from "@/lib/image-lqip"
+import ImageLoadingOverlay from "@/components/ui/ImageLoadingOverlay"
 
 type Slide = {
   src: string
@@ -11,6 +13,67 @@ type Slide = {
 
 // Fixed tilts (instead of Math.random) so server and client render the same markup
 const ROTATIONS = [-8, 6, -4, 9, -10, 5, -6, 8]
+
+function TestimonialSlideImage({
+  src,
+  alt,
+  highPriority,
+}: {
+  src: string
+  alt: string
+  highPriority: boolean
+}) {
+  const [isLoaded, setIsLoaded] = useState(false)
+  const [showPlaceholder, setShowPlaceholder] = useState(true)
+  const revealTimerRef = useRef<number | null>(null)
+  const placeholder = getImageLqip(src)
+
+  useEffect(() => {
+    return () => {
+      if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current)
+    }
+  }, [])
+
+  const handleLoad = () => {
+    setIsLoaded(true)
+    if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current)
+    revealTimerRef.current = window.setTimeout(() => {
+      setShowPlaceholder(false)
+      revealTimerRef.current = null
+    }, 900)
+  }
+
+  return (
+    <div className="relative h-full w-full">
+      {showPlaceholder && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-3xl bg-white/5"
+        >
+          {placeholder && (
+            <img
+              src={placeholder}
+              alt=""
+              className="h-full w-full scale-105 object-cover blur-sm"
+            />
+          )}
+          <ImageLoadingOverlay visible={!isLoaded} />
+        </div>
+      )}
+      <img
+        src={src}
+        alt={alt}
+        loading="eager"
+        fetchPriority={highPriority ? "high" : "auto"}
+        draggable={false}
+        onLoad={handleLoad}
+        className={`image-reveal relative z-10 h-full w-full rounded-3xl object-cover object-center shadow-2xl ${
+          isLoaded ? "image-reveal-loaded" : "image-reveal-loading"
+        }`}
+      />
+    </div>
+  )
+}
 
 export function AnimatedTestimonials({
   slides,
@@ -60,11 +123,10 @@ export function AnimatedTestimonials({
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="absolute inset-0 origin-bottom"
                 >
-                  <img
+                  <TestimonialSlideImage
                     src={slide.src}
                     alt={slide.alt}
-                    draggable={false}
-                    className="h-full w-full rounded-3xl object-cover object-center shadow-2xl"
+                    highPriority={index === 0}
                   />
                 </motion.div>
               )

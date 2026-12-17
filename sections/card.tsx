@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState, type ChangeEvent } from "react";
 import gsap from "gsap";
+import { getImageLqip } from "@/lib/image-lqip";
+import ImageLoadingOverlay from "@/components/ui/ImageLoadingOverlay";
 
 interface TiltedCardProps {
   imageSrc: string;
@@ -13,6 +15,8 @@ interface TiltedCardProps {
   rotateAmplitude?: number;
   scaleOnHover?: number;
   showTooltip?: boolean;
+  loading?: "lazy" | "eager";
+  fetchPriority?: "high" | "low" | "auto";
 }
 
 export default function TiltedCard({
@@ -25,9 +29,35 @@ export default function TiltedCard({
   rotateAmplitude = 14,
   scaleOnHover = 1.06,
   showTooltip = true,
+  loading = "lazy",
+  fetchPriority,
 }: TiltedCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const imageRef = useRef<HTMLDivElement | null>(null);
+  const revealTimerRef = useRef<number | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [showPlaceholder, setShowPlaceholder] = useState(true);
+  const placeholder = getImageLqip(imageSrc);
+
+  useEffect(() => {
+    setIsLoaded(false);
+    setShowPlaceholder(true);
+    return () => {
+      if (revealTimerRef.current !== null) {
+        window.clearTimeout(revealTimerRef.current);
+        revealTimerRef.current = null;
+      }
+    };
+  }, [imageSrc]);
+
+  const handleImageLoad = (_event: ChangeEvent<HTMLImageElement>) => {
+    setIsLoaded(true);
+    if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current);
+    revealTimerRef.current = window.setTimeout(() => {
+      setShowPlaceholder(false);
+      revealTimerRef.current = null;
+    }, 900);
+  };
 
   // GSAP hover tilt effect
   useEffect(() => {
@@ -82,11 +112,31 @@ export default function TiltedCard({
         ref={imageRef}
         className="relative w-full h-full [transform-style:preserve-3d]"
       >
+        {showPlaceholder && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[15px] bg-white/5"
+          >
+            {placeholder && (
+              <img
+                src={placeholder}
+                alt=""
+                className="h-full w-full scale-105 object-cover blur-sm"
+              />
+            )}
+            <ImageLoadingOverlay visible={!isLoaded} />
+          </div>
+        )}
         <img
           src={imageSrc}
           alt={altText}
-          className="absolute top-0 left-0 w-full h-full object-fill rounded-[15px] shadow-lg ring-1 ring-gray-500/40"
-          loading="lazy"
+          onLoad={handleImageLoad}
+          className={`image-reveal absolute top-0 left-0 z-10 w-full h-full object-fill rounded-[15px] shadow-lg ring-1 ring-gray-500/40 ${
+            isLoaded ? "image-reveal-loaded" : "image-reveal-loading"
+          }`}
+          loading={loading}
+          fetchPriority={fetchPriority}
+          decoding="async"
         />
         {showTooltip && captionText && (
           <div className="absolute top-2 left-2 z-10 bg-black bg-opacity-70 text-white text-xs px-2 py-1 rounded-md">

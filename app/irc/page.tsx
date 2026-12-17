@@ -8,6 +8,15 @@ import IRCNavbar from "@/sections/irc-navbar"
 import { motion } from "framer-motion"
 import TiltedCard from "@/sections/card"
 import { AnimatedTestimonials } from "@/components/ui/animated-testimonials"
+import HyperspaceLoader from "@/components/HyperspaceLoader"
+import HyperspaceBackLink from "@/components/HyperspaceBackLink"
+
+// Above-the-fold hero images only; below-the-fold images load lazily.
+const pageImages = [
+  "/irc/irc-carousel-1.jpg",
+  "/irc/irc-carousel-2.jpg",
+  "/irc/irc-carousel-3-centered.jpg",
+]
 
 const carouselSlides = [
   { src: "/irc/irc-carousel-1.jpg", alt: "Judges watching the rover perform the IDMO task" },
@@ -50,17 +59,18 @@ const missions = [
 
 export default function IRCPage() {
   return (
+    <HyperspaceLoader images={pageImages}>
     <main className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
       <IRCNavbar />
 
       <div className="fixed top-6 left-6 z-50">
-        <a
+        <HyperspaceBackLink
           href="/"
           className="flex items-center gap-2 px-4 py-2 rounded-full bg-background/50 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors text-sm font-medium"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
-        </a>
+        </HyperspaceBackLink>
       </div>
 
       <motion.section
@@ -127,6 +137,8 @@ export default function IRCPage() {
                   scaleOnHover={1.05}
                   rotateAmplitude={8}
                   showTooltip={false}
+                  loading="lazy"
+                  fetchPriority="low"
                 />
               </div>
             </motion.div>
@@ -157,6 +169,8 @@ export default function IRCPage() {
               scaleOnHover={1.03}
               rotateAmplitude={5}
               showTooltip={false}
+                  loading="lazy"
+                  fetchPriority="low"
             />
           </div>
           <p className="text-base md:text-lg text-gray-300 leading-relaxed text-justify">
@@ -177,5 +191,6 @@ export default function IRCPage() {
 
       <Footer />
     </main>
+    </HyperspaceLoader>
   )
 }

@@ -3,13 +3,21 @@
 import { ArrowLeft } from "lucide-react"
 import Footer from "@/sections/footer"
 import IRCNavbar from "@/sections/irc-navbar"
-import Image from "next/image"
+import Image, { type StaticImageData } from "next/image"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
-import { Fragment, useEffect, useState } from "react"
+import { Fragment, useEffect, useRef, useState } from "react"
 import TiltedCard from "@/sections/card"
 import teamImage from "./erc-team.png"
 import roverChallengeImage from "./erc-rover-challenge.png"
 import roverFieldImage from "./erc-rover-field.png"
+import HyperspaceLoader from "@/components/HyperspaceLoader"
+import HyperspaceBackLink from "@/components/HyperspaceBackLink"
+import { getImageLqip } from "@/lib/image-lqip"
+import ImageLoadingOverlay from "@/components/ui/ImageLoadingOverlay"
+
+// Above-the-fold hero image only; other hero slides and all lower images
+// load lazily after reveal.
+const pageImages = [teamImage.src]
 
 const aboutTestimonials = [
   {
@@ -17,20 +25,87 @@ const aboutTestimonials = [
       "The European Rover Challenge (ERC) is an annual international robotics competition organized by the European Space Foundation. It invites university teams worldwide to design, build, and operate Martian rover prototypes. Conducted under simulated Martian conditions, the competition tests the rovers through a series of complex tasks, promoting innovation in space exploration and encouraging collaboration among aspiring engineers and scientists.",
     src: teamImage,
     alt: "DJS Antariksh team celebrating at the European Rover Challenge",
+    lqip: getImageLqip("erc-team"),
   },
   {
     quote:
       "The European Rover Challenge (ERC) is an annual international robotics competition organized by the European Space Foundation. It invites university teams worldwide to design, build, and operate Martian rover prototypes. Conducted under simulated Martian conditions, the competition tests the rovers through a series of complex tasks, promoting innovation in space exploration and encouraging collaboration among aspiring engineers and scientists.",
     src: roverChallengeImage,
     alt: "A rover navigating the European Rover Challenge terrain",
+    lqip: getImageLqip("erc-rover-challenge"),
   },
   {
     quote:
       "The European Rover Challenge (ERC) is an annual international robotics competition organized by the European Space Foundation. It invites university teams worldwide to design, build, and operate Martian rover prototypes. Conducted under simulated Martian conditions, the competition tests the rovers through a series of complex tasks, promoting innovation in space exploration and encouraging collaboration among aspiring engineers and scientists.",
     src: roverFieldImage,
     alt: "DJS Antariksh rover during a European Rover Challenge field task",
+    lqip: getImageLqip("erc-rover-field"),
   },
 ]
+
+function ProgressiveSlideImage({
+  src,
+  alt,
+  lqip,
+  priority,
+}: {
+  src: StaticImageData
+  alt: string
+  lqip?: string
+  priority: boolean
+}) {
+  const [isLoaded, setIsLoaded] = useState(false)
+  const [showPlaceholder, setShowPlaceholder] = useState(true)
+  const revealTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current)
+    }
+  }, [])
+
+  const handleLoad = () => {
+    setIsLoaded(true)
+    if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current)
+    revealTimerRef.current = window.setTimeout(() => {
+      setShowPlaceholder(false)
+      revealTimerRef.current = null
+    }, 900)
+  }
+
+  return (
+    <div className="relative h-full w-full">
+      {showPlaceholder && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-3xl bg-white/5"
+        >
+          {lqip && (
+            <img
+              src={lqip}
+              alt=""
+              className="h-full w-full scale-105 object-cover blur-sm"
+            />
+          )}
+          <ImageLoadingOverlay visible={!isLoaded} />
+        </div>
+      )}
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(max-width: 1023px) 100vw, 45vw"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "low"}
+        onLoad={handleLoad}
+        draggable={false}
+        className={`image-reveal z-10 h-full w-full rounded-3xl object-cover object-center ${
+          isLoaded ? "image-reveal-loaded" : "image-reveal-loading"
+        }`}
+      />
+    </div>
+  )
+}
 
 function AnimatedAboutTestimonials() {
   const [active, setActive] = useState(0)
@@ -99,13 +174,11 @@ function AnimatedAboutTestimonials() {
                   }}
                   className="absolute inset-0 origin-bottom overflow-hidden rounded-3xl bg-black/30"
                 >
-                  <Image
+                  <ProgressiveSlideImage
                     src={testimonial.src}
                     alt={testimonial.alt}
-                    fill
-                    sizes="(max-width: 1023px) 100vw, 45vw"
-                    draggable={false}
-                    className="h-full w-full rounded-3xl object-cover object-center"
+                    lqip={testimonial.lqip}
+                    priority={testimonial.src.src === teamImage.src}
                   />
                 </motion.div>
               )
@@ -185,7 +258,7 @@ const missions = [
     title: "Navigation Task – Droning",
     description:
       "Teams deploy custom-built drones inside a secure 10x10x4m cage. The drone must execute three precision landing attempts on randomly positioned targets within a 3-meter radius. Additional points are awarded for detecting and estimating positions of scattered probes. All image processing, object detection, and decision-making must be implemented using MATLAB/Simulink, testing autonomous flight control and computer vision.",
-    image: "/tasks/droning erc.png",
+    image: "/tasks/Droning erc.png",
   },
   {
     title: "Maintenance Task",
@@ -209,18 +282,19 @@ const missions = [
 
 export default function ERCPage() {
   return (
+    <HyperspaceLoader images={pageImages}>
     <main className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
       <IRCNavbar />
 
       {/* Back Button */}
       <div className="fixed top-6 left-6 z-50">
-        <a
+        <HyperspaceBackLink
           href="/"
           className="flex items-center gap-2 px-4 py-2 rounded-full bg-background/50 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors text-sm font-medium"
         >
           <ArrowLeft className="w-4 h-4" />
           Back to Home
-        </a>
+        </HyperspaceBackLink>
       </div>
 
       {/* About Section */}
@@ -286,6 +360,8 @@ export default function ERCPage() {
                   scaleOnHover={1.05}
                   rotateAmplitude={8}
                   showTooltip={false}
+                  loading="lazy"
+                  fetchPriority="low"
                 />
               </div>
             </motion.div>
@@ -319,6 +395,8 @@ export default function ERCPage() {
               scaleOnHover={1.03}
               rotateAmplitude={5}
               showTooltip={false}
+              loading="lazy"
+              fetchPriority="low"
             />
           </div>
 
@@ -332,5 +410,6 @@ export default function ERCPage() {
 
       <Footer />
     </main>
+    </HyperspaceLoader>
   )
 }

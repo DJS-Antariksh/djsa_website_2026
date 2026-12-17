@@ -6,6 +6,7 @@ import NavBar from "@/sections/nav-bar"
 import HeroSection from "@/sections/hero-section"
 import LoadingPage from "@/sections/loading-page4"
 import DeferredSection from "@/components/DeferredSection"
+import { teamDataByYear } from "@/data/site-data"
 
 
 const AboutSection = dynamic(() => import("@/sections/about-section"), { ssr: false })
@@ -43,6 +44,12 @@ const ABOUT_2026_IMAGE_URLS = [
   "/aboutus_images/ERC_2026.webp",
   "/aboutus_images/about_2026_1.webp",
 ]
+
+// Warm the current team's member photos at startup so the Team section opens
+// instantly while every other section keeps its normal loading behavior.
+const TEAM_2026_2027_IMAGE_URLS = (teamDataByYear["2026-2027"] ?? [])
+  .map((member) => member.image)
+  .filter((image): image is string => Boolean(image))
 
 function preloadImages(urls: string[]) {
   return Promise.all(
@@ -115,6 +122,12 @@ export default function Home() {
     }
   }, [])
 
+  // Start fetching the 2026-2027 team photos immediately, without blocking the
+  // loader/hero on them.
+  useEffect(() => {
+    preloadImages(TEAM_2026_2027_IMAGE_URLS)
+  }, [])
+
   // Warm the first (2026) About carousel photos only after the hero is revealed,
   // so they do not compete with the hero model for bandwidth.
   useEffect(() => {
@@ -148,7 +161,6 @@ export default function Home() {
   return (
     <>
       <LoadingPage show={!showPage} />
-
 
       <main className={`relative min-h-screen text-foreground overflow-x-hidden transition-opacity duration-600 ${showPage ? "opacity-100" : "opacity-0"
         }`}>
