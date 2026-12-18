@@ -1,10 +1,11 @@
 "use client"
 
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
+import { AnimatedTestimonials } from "@/components/ui/animated-testimonials"
 import Footer from "@/sections/footer"
 import IRCNavbar from "@/sections/irc-navbar"
 import Image, { type StaticImageData } from "next/image"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { motion, useReducedMotion } from "framer-motion"
 import { Fragment, useEffect, useRef, useState } from "react"
 import TiltedCard from "@/sections/card"
 import teamImage from "./erc-team.png"
@@ -99,128 +100,81 @@ function ProgressiveSlideImage({
         fetchPriority={priority ? "high" : "low"}
         onLoad={handleLoad}
         draggable={false}
-        className={`image-reveal z-10 h-full w-full rounded-3xl object-cover object-center ${
-          isLoaded ? "image-reveal-loaded" : "image-reveal-loading"
-        }`}
+        className={`image-reveal z-10 h-full w-full rounded-3xl object-cover object-center ${isLoaded ? "image-reveal-loaded" : "image-reveal-loading"
+          }`}
       />
     </div>
   )
 }
 
+
 function AnimatedAboutTestimonials() {
-  const [active, setActive] = useState(0)
   const shouldReduceMotion = useReducedMotion()
+  const quoteWords = aboutTestimonials[0].quote.split(" ")
 
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActive((current) => (current + 1) % aboutTestimonials.length)
-    }, 2000)
-
-    return () => window.clearInterval(interval)
-  }, [])
-
-  const quoteWords = aboutTestimonials[active].quote.split(" ")
+  const carouselSlides = aboutTestimonials.map((testimonial) => ({
+    src: testimonial.src.src,
+    alt: testimonial.alt,
+  }))
 
   return (
-    <div className="mx-auto w-full max-w-none px-4 py-16 font-sans antialiased md:px-6 lg:px-8">
-      <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-        <div className="relative h-80 w-full lg:h-96">
-          <AnimatePresence>
-            {aboutTestimonials.map((testimonial, index) => {
-              const isActive = index === active
-              const rotateY = (index * 7) % 21 - 10
-
-              return (
-                <motion.div
-                  key={testimonial.alt}
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : {
-                          opacity: 0,
-                          scale: 0.9,
-                          z: -100,
-                          rotate: rotateY,
-                        }
-                  }
-                  animate={
-                    shouldReduceMotion
-                      ? {
-                          opacity: isActive ? 1 : 0,
-                          zIndex: isActive ? 40 : aboutTestimonials.length + 2 - index,
-                        }
-                      : {
-                          opacity: isActive ? 1 : 0.7,
-                          scale: isActive ? 1 : 0.95,
-                          z: isActive ? 0 : -100,
-                          rotate: isActive ? 0 : rotateY,
-                          zIndex: isActive ? 40 : aboutTestimonials.length + 2 - index,
-                          y: isActive ? [0, -80, 0] : 0,
-                        }
-                  }
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : {
-                          opacity: 0,
-                          scale: 0.9,
-                          z: 100,
-                          rotate: rotateY,
-                        }
-                  }
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : 0.4,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-0 origin-bottom overflow-hidden rounded-3xl bg-black/30"
-                >
-                  <ProgressiveSlideImage
-                    src={testimonial.src}
-                    alt={testimonial.alt}
-                    lqip={testimonial.lqip}
-                    priority={testimonial.src.src === teamImage.src}
-                  />
-                </motion.div>
-              )
-            })}
-          </AnimatePresence>
-        </div>
-
-        <motion.div
-          initial={shouldReduceMotion ? false : { y: 12, opacity: 0 }}
-          animate={shouldReduceMotion ? { y: 0, opacity: 1 } : { y: [12, -3, 0], opacity: 1 }}
-          exit={shouldReduceMotion ? undefined : { y: -20, opacity: 0 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.8, ease: "easeOut" }}
-          className="flex items-center py-4"
-        >
-          <motion.p className="w-full text-base md:text-lg text-gray-300 leading-relaxed text-justify">
-            {quoteWords.map((word, index) => (
-              <Fragment key={index}>
-                <motion.span
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : { filter: "blur(10px)", opacity: 0, y: 5 }
-                  }
-                  animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : 0.2,
-                    ease: "easeInOut",
-                    delay: shouldReduceMotion ? 0 : 0.02 * index,
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-                {index < quoteWords.length - 1 ? " " : ""}
-              </Fragment>
-            ))}
-          </motion.p>
-        </motion.div>
-      </div>
-    </div>
+    <AnimatedTestimonials
+      slides={carouselSlides}
+      interval={5000}
+      outerClassName="mx-auto w-full max-w-none px-4 py-16 font-sans antialiased md:px-6 lg:px-8"
+      gridClassName="relative grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16"
+      imageStackClassName="relative h-80 w-full lg:h-96"
+      slideClassName="absolute inset-0 origin-bottom overflow-hidden rounded-3xl bg-black/30"
+      contentClassName="flex items-center py-4"
+      reducedMotion={!!shouldReduceMotion}
+      renderSlideImage={(_, index) => (
+        <ProgressiveSlideImage
+          src={aboutTestimonials[index].src}
+          alt={aboutTestimonials[index].alt}
+          lqip={aboutTestimonials[index].lqip}
+          priority={aboutTestimonials[index].src.src === teamImage.src}
+        />
+      )}
+    >
+      <motion.p
+        className="w-full text-base md:text-lg text-gray-300 leading-relaxed text-justify"
+        initial={shouldReduceMotion ? false : { y: 12, opacity: 0 }}
+        animate={
+          shouldReduceMotion
+            ? { y: 0, opacity: 1 }
+            : { y: [12, -3, 0], opacity: 1 }
+        }
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.8,
+          ease: "easeOut",
+        }}
+      >
+        {quoteWords.map((word, index) => (
+          <Fragment key={index}>
+            <motion.span
+              initial={
+                shouldReduceMotion
+                  ? false
+                  : { filter: "blur(10px)", opacity: 0, y: 5 }
+              }
+              animate={{ filter: "blur(0px)", opacity: 1, y: 0 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.2,
+                ease: "easeInOut",
+                delay: shouldReduceMotion ? 0 : 0.02 * index,
+              }}
+              className="inline-block"
+            >
+              {word}
+            </motion.span>
+            {index < quoteWords.length - 1 ? " " : ""}
+          </Fragment>
+        ))}
+      </motion.p>
+    </AnimatedTestimonials>
   )
 }
+
 
 const missions = [
   {
@@ -283,133 +237,132 @@ const missions = [
 export default function ERCPage() {
   return (
     <HyperspaceLoader images={pageImages}>
-    <main className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
-      <IRCNavbar />
+      <main className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+        <IRCNavbar />
 
-      {/* Back Button */}
-      <div className="fixed top-6 left-6 z-50">
-        <HyperspaceBackLink
-          href="/"
-          className="flex items-center gap-2 px-4 py-2 rounded-full bg-background/50 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors text-sm font-medium"
+        {/* Back Button */}
+        <div className="fixed top-6 left-6 z-50">
+          <HyperspaceBackLink
+            href="/"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-background/50 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors text-sm font-medium"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Home
+          </HyperspaceBackLink>
+        </div>
+
+        {/* About Section */}
+        <motion.section
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          id="about"
+          className="min-h-screen flex flex-col justify-center pt-24 pb-12 px-6 md:px-10 lg:px-12 max-w-[90rem] mx-auto text-center space-y-6"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Home
-        </HyperspaceBackLink>
-      </div>
+          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground">
+            European Rover Challenge 2026
+          </p>
+          <AnimatedAboutTestimonials />
+        </motion.section>
 
-      {/* About Section */}
-      <motion.section
-        initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        id="about"
-        className="min-h-screen flex flex-col justify-center pt-24 pb-12 px-6 md:px-10 lg:px-12 max-w-[90rem] mx-auto text-center space-y-6"
-      >
-        <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground">
-          European Rover Challenge 2026
-        </p>
-        <AnimatedAboutTestimonials />
-      </motion.section>
+        {/* Missions */}
+        <section
+          id="missions"
+          className="pt-12 pb-16 px-6 md:px-10 lg:px-16 max-w-7xl mx-auto space-y-24"
+        >
 
-      {/* Missions */}
-      <section
-  id="missions"
-  className="pt-12 pb-16 px-6 md:px-10 lg:px-16 max-w-7xl mx-auto space-y-24"
->
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center space-y-4"
+          >
+            <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground">
+              Competition Tasks
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold">Missions</h2>
+          </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          <div className="space-y-24">
+            {missions.map((mission, index) => (
+              <motion.div
+                key={mission.title}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.8 }}
+                className={`flex flex-col ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
+                  } gap-8 lg:gap-16`}
+              >
+                <div className="flex-1 space-y-6 flex flex-col justify-center">
+                  <h3 className="text-2xl md:text-3xl font-bold text-primary">
+                    {mission.title}
+                  </h3>
+                  <p className="text-base md:text-lg text-gray-300 leading-relaxed text-justify">
+                    {mission.description}
+                  </p>
+                </div>
+
+                <div className="w-full lg:w-1/2 aspect-video">
+                  <TiltedCard
+                    imageSrc={mission.image || "/placeholder.svg"}
+                    altText={mission.title}
+                    containerWidth="100%"
+                    containerHeight="100%"
+                    scaleOnHover={1.05}
+                    rotateAmplitude={8}
+                    showTooltip={false}
+                    loading="lazy"
+                    fetchPriority="low"
+                  />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* Experience */}
+        <motion.section
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center space-y-4"
+          id="experience"
+          className="pt-24 pb-16 px-6 md:px-10 lg:px-16 max-w-5xl mx-auto space-y-12 text-center"
         >
-          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground">
-            Competition Tasks
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold">Missions</h2>
-        </motion.div>
-
-        <div className="space-y-24">
-          {missions.map((mission, index) => (
-            <motion.div
-              key={mission.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8 }}
-              className={`flex flex-col ${
-                index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
-              } gap-8 lg:gap-16`}
-            >
-              <div className="flex-1 space-y-6 flex flex-col justify-center">
-                <h3 className="text-2xl md:text-3xl font-bold text-primary">
-                  {mission.title}
-                </h3>
-                <p className="text-base md:text-lg text-gray-300 leading-relaxed text-justify">
-                  {mission.description}
-                </p>
-              </div>
-
-              <div className="w-full lg:w-1/2 aspect-video">
-                <TiltedCard
-                  imageSrc={mission.image || "/placeholder.svg"}
-                  altText={mission.title}
-                  containerWidth="100%"
-                  containerHeight="100%"
-                  scaleOnHover={1.05}
-                  rotateAmplitude={8}
-                  showTooltip={false}
-                  loading="lazy"
-                  fetchPriority="low"
-                />
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Experience */}
-      <motion.section
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-        id="experience"
-        className="pt-24 pb-16 px-6 md:px-10 lg:px-16 max-w-5xl mx-auto space-y-12 text-center"
-      >
-        <div className="space-y-4">
-          <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground">
-            Team Journey
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold">Our Experience</h2>
-        </div>
-
-        <div className="space-y-8">
-          <div className="relative w-full aspect-video">
-            <TiltedCard
-              imageSrc="/tasks/our_exp_erc.jpg"
-              altText="Team at ERC 2025"
-              containerWidth="100%"
-              containerHeight="100%"
-              scaleOnHover={1.03}
-              rotateAmplitude={5}
-              showTooltip={false}
-              loading="lazy"
-              fetchPriority="low"
-            />
+          <div className="space-y-4">
+            <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-muted-foreground">
+              Team Journey
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold">Our Experience</h2>
           </div>
 
-          <p className="text-base md:text-lg text-gray-300 leading-relaxed text-justify">
-          Competing at the European Rover Challenge 2026 was a remarkable milestone for DJS Antariksh. Securing Best Scientific Exploration and 5th place worldwide was a testament to the team's technical capabilities, dedication, and collaborative efforts. The competition challenged us to push our engineering boundaries through the development and refinement of systems designed for realistic planetary exploration.
-          It also provided valuable opportunities to interact with international teams, industry professionals, and researchers, offering insights into global advancements and standards in planetary robotics. The experience strengthened our technical expertise, problem-solving abilities, project management, and systematic engineering practices. Overall, ERC 2026 was a significant achievement and a valuable learning experience that continues to inspire DJS Antariksh to innovate, improve, and contribute to the future of planetary exploration.
+          <div className="space-y-8">
+            <div className="relative w-full aspect-video">
+              <TiltedCard
+                imageSrc="/tasks/our_exp_erc.jpg"
+                altText="Team at ERC 2025"
+                containerWidth="100%"
+                containerHeight="100%"
+                scaleOnHover={1.03}
+                rotateAmplitude={5}
+                showTooltip={false}
+                loading="lazy"
+                fetchPriority="low"
+              />
+            </div>
 
-          </p>
-        </div>
-      </motion.section>
+            <p className="text-base md:text-lg text-gray-300 leading-relaxed text-justify">
+              Competing at the European Rover Challenge 2026 was a remarkable milestone for DJS Antariksh. Securing Best Scientific Exploration and 5th place worldwide was a testament to the team's technical capabilities, dedication, and collaborative efforts. The competition challenged us to push our engineering boundaries through the development and refinement of systems designed for realistic planetary exploration.
+              It also provided valuable opportunities to interact with international teams, industry professionals, and researchers, offering insights into global advancements and standards in planetary robotics. The experience strengthened our technical expertise, problem-solving abilities, project management, and systematic engineering practices. Overall, ERC 2026 was a significant achievement and a valuable learning experience that continues to inspire DJS Antariksh to innovate, improve, and contribute to the future of planetary exploration.
 
-      <Footer />
-    </main>
+            </p>
+          </div>
+        </motion.section>
+
+        <Footer />
+      </main>
     </HyperspaceLoader>
   )
 }

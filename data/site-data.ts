@@ -164,6 +164,29 @@ export const roverData: RoverIteration[] = [
 // Drone Data
 export const droneData: DroneIteration[] = [
   {
+    id: "Agneyaan",
+    name: "Agneyaan",
+    prototype: "GEN 4",
+    year: "2026-2027",
+    modelPath: "/models/agneyaan-draco.glb",
+    leftSpecs: [
+      "2300kv BLDC motors",
+      "Carbon-fiber (CF) rods",
+      "3300mAh battery",
+      "5\" props",
+      "GPS module",
+    ],
+    rightSpecs: [
+      "Flight Time - 15 minutes",
+      "Wider field of view",
+      "Range: 2 - 3 kilometres",
+      "Deadcat frame",
+    ],
+    rotation: [Math.PI / 4, Math.PI, Math.PI / 2],
+    position: [0, 0, 0],
+    scale: 1,
+  },
+  {
 
     id: "Akshayaan",
     name: "Akshayaan",

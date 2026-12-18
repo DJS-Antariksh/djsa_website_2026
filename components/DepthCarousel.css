@@ -55,6 +55,11 @@
   -webkit-user-drag: none;
 }
 
+.depth-carousel__img--contain {
+  object-fit: contain;
+  background: #000;
+}
+
 .depth-carousel__tint {
   position: absolute;
   inset: 0;
@@ -108,6 +113,7 @@
   .depth-carousel__card {
     will-change: auto;
   }
+
   .depth-carousel__dot {
     transition: none;
   }
