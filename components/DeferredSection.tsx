@@ -58,7 +58,13 @@ export default function DeferredSection({
     }
   }, [mounted])
 
-  if (mounted) return <>{children}</>
-
-  return <section ref={placeholderRef} id={id} style={{ minHeight }} aria-hidden="true" />
+  return (
+    <section
+      ref={placeholderRef}
+      id={id}
+      style={{ minHeight }}
+    >
+      {mounted ? children : null}
+    </section>
+  )
 }

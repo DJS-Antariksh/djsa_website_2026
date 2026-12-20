@@ -182,9 +182,17 @@ export const droneData: DroneIteration[] = [
       "Range: 2 - 3 kilometres",
       "Deadcat frame",
     ],
-    rotation: [Math.PI / 4, Math.PI, Math.PI / 2],
+    rotation: [-Math.PI / 12, 0, Math.PI / 6],
     position: [0, 0, 0],
     scale: 1,
+    lighting: {
+      metalnessScale: 0.6,
+      roughnessScale: 0.85,
+      envMapIntensity: 1.5,
+      stageIntensity: 1.3,
+      stagePreset: "soft",
+      rimLight: true,
+    },
   },
   {
 
