@@ -6,12 +6,12 @@ import DepthCarousel from "@/components/DepthCarousel";
 
 // New team photo first, followed by the earlier photos
 const MISSION_IMAGES = [
-  { image: "/missionandvision_images/missionandvision7.jpg", alt: "DJS Antariksh team at the competition" },
-  { image: "/missionandvision_images/missionandvision1.jpg", alt: "DJS Antariksh team members" },
-  { image: "/missionandvision_images/missionandvision2.jpg", alt: "DJS Antariksh team members" },
-  { image: "/missionandvision_images/missionandvision3.jpg", alt: "DJS Antariksh team members" },
-  { image: "/missionandvision_images/missionandvision4.jpg", alt: "DJS Antariksh team members" },
-  { image: "/missionandvision_images/missionandvision5.jpg", alt: "DJS Antariksh team members" },
+  { image: "/missionandvision_images/missionandvision7.webp", alt: "DJS Antariksh team at the competition" },
+  { image: "/missionandvision_images/missionandvision1.webp", alt: "DJS Antariksh team members" },
+  { image: "/missionandvision_images/missionandvision2.webp", alt: "DJS Antariksh team members" },
+  { image: "/missionandvision_images/missionandvision3.webp", alt: "DJS Antariksh team members" },
+  { image: "/missionandvision_images/missionandvision4.webp", alt: "DJS Antariksh team members" },
+  { image: "/missionandvision_images/missionandvision5.webp", alt: "DJS Antariksh team members" },
 ];
 
 export default function MissionVisionSection() {

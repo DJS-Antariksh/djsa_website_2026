@@ -13,15 +13,15 @@ import HyperspaceBackLink from "@/components/HyperspaceBackLink"
 
 // Above-the-fold hero images only; below-the-fold images load lazily.
 const pageImages = [
-  "/irc/irc-carousel-1.jpg",
-  "/irc/irc-carousel-2.jpg",
-  "/irc/irc-carousel-3-centered.jpg",
+  "/irc/irc-carousel-1.webp",
+  "/irc/irc-exhibition-2.webp",
+  "/irc/irc-carousel-3-centered.webp",
 ]
 
 const carouselSlides = [
-  { src: "/irc/irc-carousel-1.jpg", alt: "Judges watching the rover perform the IDMO task" },
-  { src: "/irc/irc-carousel-2.jpg", alt: "DJS Antariksh team with judges and the rover at IRC" },
-  { src: "/irc/irc-carousel-3-centered.jpg", alt: "Rover on the IRC terrain" },
+  { src: "/irc/irc-carousel-1.webp", alt: "Judges watching the rover perform the IDMO task" },
+  { src: "/irc/irc-exhibition-2.webp", alt: "DJS Antariksh team with the rover at the IRC exhibition" },
+  { src: "/irc/irc-carousel-3-centered.webp", alt: "Rover on the IRC terrain" },
 ]
 
 const missions = [
@@ -29,31 +29,31 @@ const missions = [
     title: "ABEX",
     description:
       "The rover will serve as a mobile science lab to investigate Mars analog environments for signs of extinct or extant life. The rover must be equipped with at least one instrument or assay capable of detecting life, chosen by the team. It will collect and analyze subsurface samples of at least 10g from depths of 10 cm or more from multiple sites. The rover must also document sites using wide-angle panoramas (1:3 height-to-width ratio) with GPS coordinates, elevation, cardinal directions, and scale, alongside close-up, high-resolution images. The rover will drop a sample at a designated location for future retrieval during the Reconnaissance and Autonomous Delivery Mission.",
-    image: "/irc/irc-abex-3x2.jpg",
+    image: "/irc/irc-abex-3x2.webp",
   },
   {
     title: "RADO",
     description:
       "The Reconnaissance and Autonomous Delivery Operation (RADO) mission requires the rover to operate across varied terrain where in the first stage, the rover performs reconnaissance for 10 minutes, searching for objects, capturing their photos and GPS coordinates, and optionally storing one of them. The second stage is a 20 minute autonomous delivery task where the rover must pick up and deliver objects such as tools, containers, or rocks to specified GPS points and colour markers. Teams are evaluated on their ability to correctly locate, store, and deliver objects and the accuracy of placement within the allotted time.",
-    image: "/irc/irc-rado.jpg",
+    image: "/irc/irc-rado.webp",
   },
   {
     title: "IDMO",
     description:
       "The Instrument Deployment and Maintenance Operation (IDMO) mission involves precise tasks using the rover's robotic arm. It includes two stages: Instrument Maintenance, where the rover picks and places a cache, operates panels, interacts with switches, knobs, joysticks, and plugs, and performs other fine operations; and Instrument Deployment, where the rover retrieves and places sample caches in designated locations near collection panel and reads codes, patterns or text displayed near the panel for verification by judges.",
-    image: "/irc/idmo.jpg",
+    image: "/irc/idmo.webp",
   },
   {
     title: "BPP & PIMA",
     description:
       "The Business and Partnership Plan (BPP) mission examines the ability of a team to develop business skills, build partnerships, and secure sponsorships. It emphasises effective planning, communication, and teamwork with industry and academia to help ensure the project’s long-term success. The Project Implementation and Management Assessment (PIMA) evaluates the project and the final rover design through direct interaction between teams and judges. Teams present their development process, addressing important engineering and management elements, from strategic planning to manufacturing, testing, and spin-offs from the project.",
-    image: "/irc/bpp.jpg",
+    image: "/irc/bpp.webp",
   },
   {
     title: "Exhibition",
     description:
       "The Rover Exhibition facilitates interaction between teams, judges, and the local academia fostering interest and inspiring students. Teams showcase the capabilities of their rovers through standee flex banners, helping cultivate professional connections that support future collaboration. The exhibition also aims to motivate young individuals to explore the fields of science and robotics by highlighting their significance and relevance in today's world.",
-    image: "/irc/irc-exhibition.jpg",
+    image: "/irc/irc-carousel-2.webp",
   },
 ]
 
@@ -164,7 +164,7 @@ export default function IRCPage() {
           <div className="space-y-8">
             <div className="relative w-full aspect-[3/2]">
               <TiltedCard
-                imageSrc="/irc/irc-experience.jpg"
+                imageSrc="/irc/irc-experience.webp"
                 altText="DJS Antariksh team with the trophy at IRC 2026"
                 containerWidth="100%"
                 containerHeight="100%"

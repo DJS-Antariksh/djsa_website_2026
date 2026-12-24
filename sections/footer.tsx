@@ -21,11 +21,11 @@ const marsImageCommon = {
 }
 const { props: marsDesktopImgProps } = getImageProps({
   ...marsImageCommon,
-  src: "/general_photos/mars_surface.png",
+  src: "/general_photos/mars_surface.webp",
 })
 const { props: marsMobileImgProps } = getImageProps({
   ...marsImageCommon,
-  src: "/general_photos/mars_surface_mobile.png",
+  src: "/general_photos/mars_surface_mobile.webp",
 })
 
 const XLogo = ({ className }: { className?: string }) => (
@@ -158,7 +158,7 @@ export default function Footer() {
                   </p>
                 )}
                 <img
-                  src="/brand/AntarikshLogo.png"
+                  src="/brand/AntarikshLogo.webp"
                   alt="DJS Antariksh Logo"
                   className="h-full w-auto object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.2)] hover:drop-shadow-[0_0_20px_rgba(255,255,255,0.55)] transition-shadow duration-300"
                 />

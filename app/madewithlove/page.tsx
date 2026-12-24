@@ -347,10 +347,10 @@ const SPEED_INCREMENT = 0.0012;
 
 // --- Assets ---
 // --- Assets ---
-const ROVER_IMG_SRC = '/general_photos/side_rover1.png';
-const DRONE_IMG_SRC = '/general_photos/drone.png';
-const ROCK1_IMG_SRC = '/general_photos/rock1.png';
-const ROCK2_IMG_SRC = '/general_photos/rock2.png';
+const ROVER_IMG_SRC = '/general_photos/side_rover1.webp';
+const DRONE_IMG_SRC = '/general_photos/drone.webp';
+const ROCK1_IMG_SRC = '/general_photos/rock1.webp';
+const ROCK2_IMG_SRC = '/general_photos/rock2.webp';
 
 interface Star {
     id: number;

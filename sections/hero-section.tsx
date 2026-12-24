@@ -40,7 +40,7 @@ export default function HeroSection({ onModelLoaded, enable3D = true, revealed =
         <div id="hero-logo-container" className="hidden md:block fixed top-0 left-0 sm:top-3 sm:left-4 md:top-0 md:left-6 z-3-1">
           <div className="relative h-14 w-14 sm:h-16 sm:w-16 md:h-20 md:w-20 lg:h-24 lg:w-24">
             <Image
-              src="/brand/AntarikshLogo.png"
+              src="/brand/AntarikshLogo.webp"
               alt="DJS Antariksh"
               fill
               sizes="(max-width: 640px) 48px, (max-width: 768px) 56px, (max-width: 1024px) 64px, 80px"
@@ -58,7 +58,7 @@ export default function HeroSection({ onModelLoaded, enable3D = true, revealed =
             ) : (
               <div className="relative h-full w-full">
                 <Image
-                  src="/side_rover1.png"
+                  src="/side_rover1.webp"
                   alt="DJS Antariksh rover"
                   fill
                   priority

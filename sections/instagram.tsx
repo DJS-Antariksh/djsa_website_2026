@@ -17,7 +17,7 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE_URL, instagramPosts } from "@/data/
 const MAX_POSTS = 6
 const AUTOPLAY_MS = 4000
 const SWIPE_THRESHOLD_PX = 40
-const AVATAR_SRC = "/brand/AntarikshLogo.png"
+const AVATAR_SRC = "/brand/AntarikshLogo.webp"
 
 const TRANSITION =
   "transition-[transform,opacity,filter] duration-[700ms] ease-[cubic-bezier(.65,.05,.25,1)] motion-reduce:transition-none"

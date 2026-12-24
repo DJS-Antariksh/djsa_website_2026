@@ -8,9 +8,9 @@ import Image, { type StaticImageData } from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
 import { Fragment, useEffect, useRef, useState } from "react"
 import TiltedCard from "@/sections/card"
-import teamImage from "./erc-team.png"
-import roverChallengeImage from "./erc-rover-challenge.png"
-import roverFieldImage from "./erc-rover-field.png"
+import teamImage from "./erc-team.webp"
+import roverChallengeImage from "./erc-rover-challenge.webp"
+import roverFieldImage from "./erc-rover-field.webp"
 import HyperspaceLoader from "@/components/HyperspaceLoader"
 import HyperspaceBackLink from "@/components/HyperspaceBackLink"
 import { getImageLqip } from "@/lib/image-lqip"
@@ -182,55 +182,55 @@ const missions = [
     description:
       "Teams must analyze Mars Yard data to plan and carry out a field science mission. The mission involves creating geological maps, formulating and testing scientific hypotheses, discovering unexpected objects (USOs), and documenting findings through detailed scientific reports. These reports include photographs to support and document the findings.Rovers explore designated areas searching for geological features and potential biosignatures while collecting critical data for analysis.",
 
-    image: "/tasks/scientific exploration erc.jpg",
+    image: "/tasks/scientific exploration erc.webp",
   },
   {
     title: "Science Task – Surface Sampling",
     description:
       "This sub-task requires rovers to collect both regolith (loose soil) and rock samples from the designated points in the terrain. Teams must gather samples weighing over 100g with rocks having dimensions exceeding 150mm, transport them securely in onboard containers over challenging terrain, measure their weight using onboard systems, and deliver them to the finish line. The task evaluates how effectively the rover can handle, store, and manage samples in real field conditions.",
-    image: "/tasks/surface sampling erc.jpg",
+    image: "/tasks/surface sampling erc.webp",
   },
   {
     title: "Science Task – Deep Sampling",
     description:
       "Rovers must collect subsurface  samples from depths of at least 30cm below the surface using drilling mechanisms mounted on robotic arm. The drilling site contains coloured layers to verify drilling depth, with samples needing to weigh over 100g.Teams must document the site before and after drilling, collect a sample above the required weight, measure it onboard, and transport it without contamination",
-    image: "/tasks/deep sampling erc.jpg",
+    image: "/tasks/deep sampling erc.webp",
   },
   {
     title: "Science Task – Astro-Bio",
     description:
       "This astrobiological investigation requires teams to select one of five measurement sites based on provided geophysical data that maximizes the potential for finding life. Rovers must scan QR codes to identify sites, perform pH measurements of solutions using onboard instruments, and analyze provided astrobiological data (temperature, humidity, pressure, biochemical markers) to evaluate the probability of finding life. Teams deliver comprehensive scientific reports justifying their site selection and measurement techniques.",
-    image: "/tasks/astro bio erc.png",
+    image: "/tasks/astro bio erc.webp",
   },
   {
     title: "Navigation Task – Traverse",
     description:
       "The traverse sub-task demonstrates semi-autonomous to fully autonomous navigation capabilities. Rovers must reach four designated waypoints in any sequence using GNSS navigation and/or landmark-based navigation with ArUco markers, then return to the start position—all without direct video feedback for maximum points. The task focuses on effective navigation using sensors, image processing, and autonomous path planning across varied terrain, including loose sandy soil, hard dry surfaces, slopes, and rocky areas.",
-    image: "/tasks/nav erc.png",
+    image: "/tasks/nav erc.webp",
   },
   {
     title: "Navigation Task – Droning",
     description:
       "Teams deploy custom-built drones inside a secure 10x10x4m cage. The drone must execute three precision landing attempts on randomly positioned targets within a 3-meter radius. Additional points are awarded for detecting and estimating positions of scattered probes. All image processing, object detection, and decision-making must be implemented using MATLAB/Simulink, testing autonomous flight control and computer vision.",
-    image: "/tasks/Droning erc.png",
+    image: "/tasks/Droning erc.webp",
   },
   {
     title: "Maintenance Task",
     description:
       "The task aims to demonstrate the rover’s ability to effectively interact with a control panel primarily designed for human use. Tasks include flipping switches, turning rotary knobs, operating joysticks, inserting electrical plugs into sockets, opening drawers, and placing objects on electromagnets. The challenge tests robotic arm precision, end-effector design, and the ability to handle panel elements without causing damage.",
-    image: "/tasks/maintainence erc.png",
+    image: "/tasks/maintainence erc.webp",
   },
   {
     title: "Probing Task",
     description:
       "Rovers must rapidly locate and collect three yellow-green aluminum probes scattered across the Mars Yard, store them in onboard containers, and return to the finish line as quickly as possible. Multiple teams compete simultaneously, requiring collision avoidance and strategic path planning. Completion time directly affects scoring, emphasizing the importance of speed, efficiency, and well-designed gripper mechanisms",
-    image: "/tasks/probing erc.png",
+    image: "/tasks/probing erc.webp",
   },
   {
     title: "Presentation Task",
     description:
       "Teams present their complete project journey to judges in a 20-minute presentation followed by a Q&A. Presentations must cover team organization, engineering approach, technical design solutions, task strategies, challenges encountered, lessons learned, outreach activities, and spin-off/commercialization opportunities. This task checks how clearly the team explains their work, design choices, challenges, and innovation while interacting with the judges.",
-    image: "/tasks/presentation_erc_2026.jpg",
+    image: "/tasks/presentation_erc_2026.webp",
   },
 ]
 
@@ -341,7 +341,7 @@ export default function ERCPage() {
           <div className="space-y-8">
             <div className="relative w-full aspect-video">
               <TiltedCard
-                imageSrc="/tasks/our_exp_erc.jpg"
+                imageSrc="/tasks/our_exp_erc.webp"
                 altText="Team at ERC 2025"
                 containerWidth="100%"
                 containerHeight="100%"

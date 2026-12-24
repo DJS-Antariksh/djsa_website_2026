@@ -34,7 +34,7 @@ const ContactUs = dynamic(() => import("@/sections/contact-us"), { ssr: false })
 const Footer = dynamic(() => import("@/sections/footer"), { ssr: false })
 
 const CRITICAL_IMAGE_URLS = [
-  "/brand/AntarikshLogo.png", // visible immediately on first paint
+  "/brand/AntarikshLogo.webp", // visible immediately on first paint
 ]
 
 // Lead the About carousel with the 2026 season photos. These are fetched as soon

@@ -347,7 +347,7 @@ const DepthCarousel = ({
             onClick={() => onCardClick(i)}
           >
             <img
-              className={`depth-carousel__img ${item.image.includes('about8.JPG') ? 'depth-carousel__img--contain' : ''
+              className={`depth-carousel__img ${item.image.includes('about8.webp') ? 'depth-carousel__img--contain' : ''
                 }`}
               src={item.image}
               alt={item.alt || ''}

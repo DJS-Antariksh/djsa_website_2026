@@ -13,17 +13,17 @@ import HyperspaceBackLink from "@/components/HyperspaceBackLink"
 
 // Above-the-fold hero images only; below-the-fold images load lazily.
 const pageImages = [
-  "/isdc/Isdc1.jpg",
-  "/isdc/isdc2.jpg",
+  "/isdc/Isdc1.webp",
+  "/isdc/isdc2.webp",
 ]
 
 const isdcSlides = [
   {
-    src: "/isdc/Isdc1.jpg",
+    src: "/isdc/Isdc1.webp",
     alt: "ISDC drone on the competition landing platform",
   },
   {
-    src: "/isdc/isdc2.jpg",
+    src: "/isdc/isdc2.webp",
     alt: "Drone operator controlling the aircraft during ISDC",
   },
 ]
@@ -33,19 +33,19 @@ const missions = [
     title: "Science Mission",
     description:
       "The drone serves as an aerial scout for critical reconnaissance. The drone must  navigate to three distinct \"zones of scientific interest\". At each zone, the drone must stabilize to capture high-resolution imagery and conduct in-situ atmospheric measurements, recording core parameters such as temperature, humidity, and pressure at specific altitudes. The mission culminates in a precision payload operation where the drone must deploy a sensitive atmospheric sensor into a designated 30cm collection zone. This \"deploy-and-leave\" task tests the stability of the drone and the precision of its release mechanism, ensuring that sensitive instruments can be positioned safely in hard-to-reach Martian terrain.",
-    image: "/tasks/jatayu.jpeg",
+    image: "/tasks/jatayu.webp",
   },
   {
     title: "Technology Mission",
     description:
       "In this mission, a drone is deployed to a remote outpost to address heavy dust accumulation on a rover following a severe storm. The core challenge is navigating to the site and cleaning the solar panels, positioned up to 1 meter off the ground, using a precise and non-damaging method . While hovering in close proximity to this delicate hardware, the drone must also act as a scout, surveying a 50-meter radius to document damage and locate scattered assets.The task also involves capturing high resolution photos and returning safely within a 15 minute timeframe.",
-    image: "/tasks/nabhyan.jpeg",
+    image: "/tasks/nabhyan.webp",
   },
   {
     title: "Project Implementation and Management Assessment",
     description:
       "The Project Implementation and Management Assessment (PIMA) evaluates the team's engineering lifecycle and managerial acumen. It involves a direct interaction between the team and the judges, where the comprehensive project roadmap from initial resource management and PERT charts to the final manufacturing and testing phases must be presented. This assessment ensures that teams are not just building a drone, but are also mastering the systems engineering and business planning skills required to run a successful aerial project.",
-    image: "/tasks/BPP.jpg",
+    image: "/tasks/BPP.webp",
   },
 ]
 
@@ -147,7 +147,7 @@ export default function ISDCPage() {
         <div className="space-y-8">
           <div className="relative w-full aspect-video">
             <TiltedCard
-              imageSrc="/tasks/irc2025_win1.jpg"
+              imageSrc="/tasks/irc2025_win1.webp"
               altText="Team at Competition"
               containerWidth="100%"
               containerHeight="100%"

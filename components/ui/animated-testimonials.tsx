@@ -25,16 +25,26 @@ function TestimonialSlideImage({
 }) {
   const [isLoaded, setIsLoaded] = useState(false)
   const [showPlaceholder, setShowPlaceholder] = useState(true)
+  const imgRef = useRef<HTMLImageElement | null>(null)
   const revealTimerRef = useRef<number | null>(null)
   const placeholder = getImageLqip(src)
 
   useEffect(() => {
+    const img = imgRef.current
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true)
+      setShowPlaceholder(false)
+      return
+    }
+    setIsLoaded(false)
+    setShowPlaceholder(true)
     return () => {
       if (revealTimerRef.current !== null) {
         window.clearTimeout(revealTimerRef.current)
+        revealTimerRef.current = null
       }
     }
-  }, [])
+  }, [src])
 
   const handleLoad = () => {
     setIsLoaded(true)
@@ -47,6 +57,15 @@ function TestimonialSlideImage({
       setShowPlaceholder(false)
       revealTimerRef.current = null
     }, 900)
+  }
+
+  const handleError = () => {
+    if (revealTimerRef.current !== null) {
+      window.clearTimeout(revealTimerRef.current)
+      revealTimerRef.current = null
+    }
+    setIsLoaded(true)
+    setShowPlaceholder(false)
   }
 
   return (
@@ -68,12 +87,14 @@ function TestimonialSlideImage({
       )}
 
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         loading="eager"
         fetchPriority={highPriority ? "high" : "auto"}
         draggable={false}
         onLoad={handleLoad}
+        onError={handleError}
         className={`image-reveal relative z-10 h-full w-full rounded-3xl object-cover object-center shadow-2xl ${isLoaded ? "image-reveal-loaded" : "image-reveal-loading"
           }`}
       />

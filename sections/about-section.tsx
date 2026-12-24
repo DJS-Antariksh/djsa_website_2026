@@ -8,16 +8,16 @@ import DepthCarousel from "@/components/DepthCarousel";
 const ABOUT_IMAGES = [
   { image: "/aboutus_images/ERC_2026.webp", alt: "DJS Antariksh at the European Rover Challenge 2026" },
   { image: "/aboutus_images/about_2026_1.webp", alt: "DJS Antariksh team at work in 2026" },
-  { image: "/aboutus_images/ERC_2025_TRADS.jpg", alt: "DJS Antariksh at the European Rover Challenge 2025" },
-  { image: "/aboutus_images/IRC25_exhibition.jpg", alt: "DJS Antariksh exhibition at the Indian Rover Challenge 2025" },
-  { image: "/aboutus_images/about8.JPG", alt: "DJS Antariksh team members" },
-  { image: "/aboutus_images/about7.jpg", alt: "DJS Antariksh team members" },
-  { image: "/aboutus_images/about6.jpg", alt: "DJS Antariksh team members" },
-  { image: "/aboutus_images/about5.jpg", alt: "DJS Antariksh team members" },
-  { image: "/aboutus_images/about4.jpg", alt: "DJS Antariksh team members" },
-  { image: "/aboutus_images/about3.jpg", alt: "DJS Antariksh team members" },
-  { image: "/aboutus_images/about2.jpg", alt: "DJS Antariksh team members" },
-  { image: "/aboutus_images/about1.jpg", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/ERC_2025_TRADS.webp", alt: "DJS Antariksh at the European Rover Challenge 2025" },
+  { image: "/aboutus_images/IRC25_exhibition.webp", alt: "DJS Antariksh exhibition at the Indian Rover Challenge 2025" },
+  { image: "/aboutus_images/about8.webp", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/about7.webp", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/about6.webp", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/about5.webp", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/about4.webp", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/about3.webp", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/about2.webp", alt: "DJS Antariksh team members" },
+  { image: "/aboutus_images/about1.webp", alt: "DJS Antariksh team members" },
 ];
 
 export default function AboutSection() {

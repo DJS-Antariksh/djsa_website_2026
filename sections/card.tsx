@@ -34,12 +34,19 @@ export default function TiltedCard({
 }: TiltedCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const imageRef = useRef<HTMLDivElement | null>(null);
+  const imgElRef = useRef<HTMLImageElement | null>(null);
   const revealTimerRef = useRef<number | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [showPlaceholder, setShowPlaceholder] = useState(true);
   const placeholder = getImageLqip(imageSrc);
 
   useEffect(() => {
+    const img = imgElRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+      setShowPlaceholder(false);
+      return;
+    }
     setIsLoaded(false);
     setShowPlaceholder(true);
     return () => {
@@ -57,6 +64,15 @@ export default function TiltedCard({
       setShowPlaceholder(false);
       revealTimerRef.current = null;
     }, 900);
+  };
+
+  const handleImageError = () => {
+    if (revealTimerRef.current !== null) {
+      window.clearTimeout(revealTimerRef.current);
+      revealTimerRef.current = null;
+    }
+    setIsLoaded(true);
+    setShowPlaceholder(false);
   };
 
   // GSAP hover tilt effect
@@ -128,9 +144,11 @@ export default function TiltedCard({
           </div>
         )}
         <img
+          ref={imgElRef}
           src={imageSrc}
           alt={altText}
           onLoad={handleImageLoad}
+          onError={handleImageError}
           className={`image-reveal absolute top-0 left-0 z-10 w-full h-full object-fill rounded-[15px] shadow-lg ring-1 ring-gray-500/40 ${
             isLoaded ? "image-reveal-loaded" : "image-reveal-loading"
           }`}

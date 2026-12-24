@@ -16,7 +16,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   icons: {
-    icon: '/brand/AntarikshLogo.png',
+    icon: '/brand/AntarikshLogo.webp',
   },
   title: "DJS Antariksh",
   description:
